@@ -376,6 +376,62 @@ def parse_message_content(data: bytes) -> Optional[Dict[str, Any]]:
         return None
 
 
+def parse_send_message_response(data: Optional[bytes]) -> Dict[str, Optional[int]]:
+    """Best-effort parse of a ``SendMessage`` RPC response.
+
+    The exact response schema has not been captured in isolation yet, so this
+    parser accepts the two plausible layouts:
+
+    * ``MessageContainer`` — the full sent message:
+      ``{1: sender_uid, 2: rid, 3: date, 4: message, ...}``
+      (same layout as :func:`parse_message_container`).
+    * A compact ack — ``{1: rid, 2: date}`` or similar small message whose
+      integer fields are the assigned rid and the server date.
+
+    Rids observed on the wire are very large int64s (>= 2**60), while dates
+    are unix seconds (~1.7e9) or millis (~1.7e12). Both layouts are
+    disambiguated with those ranges. Returns ``{"rid": ..., "date": ...}``
+    with ``None`` for fields that could not be identified.
+    """
+    result: Dict[str, Optional[int]] = {"rid": None, "date": None}
+    if not data or not isinstance(data, bytes):
+        return result
+    try:
+        fields = ProtobufParser(data).parse()
+    except Exception as exc:
+        logger.debug("parse_send_message_response failed: %s", exc)
+        return result
+
+    # Layout 1: MessageContainer (a nested message body in field 4). Bale's
+    # SendMessage response also uses field 4 for metadata while field 2 is a
+    # millisecond server date, so only accept field 2 as a rid when it has the
+    # expected 64-bit rid magnitude.
+    if isinstance(fields.get(4, [None])[0], bytes):
+        rid = fields.get(2, [None])[0]
+        date = fields.get(3, [None])[0]
+        if isinstance(rid, int) and rid >= 2**60:
+            result["rid"] = rid
+        if isinstance(date, int):
+            result["date"] = date
+        elif isinstance(rid, int) and 10**9 <= rid < 10**13:
+            result["date"] = rid
+        if result["rid"] is not None:
+            return result
+
+    # Layout 2: compact ack — pick plausible values by magnitude.
+    ints: List[int] = []
+    for key in sorted(fields.keys()):
+        for value in fields[key]:
+            if isinstance(value, int):
+                ints.append(value)
+    for value in ints:
+        if result["rid"] is None and value >= 2**60:
+            result["rid"] = value
+        elif result["date"] is None and 10**9 <= value < 10**13:
+            result["date"] = value
+    return result
+
+
 def parse_message_container(data: bytes) -> Optional[Dict[str, Any]]:
     """Parse MessageContainer.
 
@@ -478,6 +534,23 @@ def parse_search_contacts_response(data: bytes) -> Dict[str, Any]:
     return result
 
 
+def parse_imported_contact(data: bytes) -> Optional[Dict[str, Any]]:
+    """Parse ImportedContact { uid(1): int64, client_id(2): int64 }.
+
+    Wire-verified layout from bale.users.v1.Users/ImportContacts responses:
+    field 1 is the resolved Bale user id, field 2 is a small per-import
+    client-side index (NOT an access hash or user id).
+    """
+    try:
+        fields = ProtobufParser(data).parse()
+        uid = fields.get(1, [None])[0]
+        if not isinstance(uid, int):
+            return None
+        return {"uid": uid, "client_id": fields.get(2, [None])[0]}
+    except Exception:
+        return None
+
+
 def parse_import_contacts_response(data: bytes) -> Dict[str, Any]:
     """Parse ImportContacts response.
 
@@ -485,13 +558,17 @@ def parse_import_contacts_response(data: bytes) -> Dict[str, Any]:
       1: users (repeated User)
       2: seq (int32)
       3: state (bytes)
-      4: user_peers (repeated UserOutPeer)
+      4: imported (repeated ImportedContact { uid(1), client_id(2) })
+
+    Note: field 4 was previously mis-parsed as UserOutPeer { type, id },
+    which made the resolved "id" the client-side index (usually 1) instead
+    of the actual Bale user id — sending messages to the wrong user.
     """
     result: Dict[str, Any] = {
         "users": [],
         "seq": 0,
         "state": b"",
-        "user_peers": [],
+        "imported": [],
     }
     try:
         fields = ProtobufParser(data).parse()
@@ -504,9 +581,9 @@ def parse_import_contacts_response(data: bytes) -> Dict[str, Any]:
         if 3 in fields:
             result["state"] = fields[3][0]
         for raw in fields.get(4, []):
-            peer = parse_peer(raw) if isinstance(raw, bytes) else None
-            if peer:
-                result["user_peers"].append(peer)
+            contact = parse_imported_contact(raw) if isinstance(raw, bytes) else None
+            if contact:
+                result["imported"].append(contact)
     except Exception as exc:
         logger.warning("parse_import_contacts_response failed: %s", exc)
     return result

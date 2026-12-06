@@ -29,7 +29,7 @@ Quick start::
     asyncio.run(main())
 """
 
-__version__ = "0.2.6"
+__version__ = "0.3.0"
 
 from .auth_client import BaleAuthClient
 from .client import AuthResult, BaleClient
@@ -39,9 +39,13 @@ from .exceptions import (
     BaleNotImplementedError,
     BaleRpcError,
 )
+from .files_client import BaleFilesClient
 from .groups_client import BaleGroupsClient
 from .messaging_client import BaleMessagingClient
+from .presence_client import BalePresenceClient
+from .reactions_client import BaleReactionsClient
 from .update_parser import BaleUpdateType, parse_ws_update
+from .users_client import BaleUsersClient
 
 __all__ = [
     "AuthResult",
@@ -49,8 +53,12 @@ __all__ = [
     "BaleAuthError",
     "BaleClient",
     "BaleConnectionError",
+    "BaleFilesClient",
     "BaleGroupsClient",
     "BaleMessagingClient",
+    "BalePresenceClient",
+    "BaleReactionsClient",
+    "BaleUsersClient",
     "BaleNotImplementedError",
     "BaleRpcError",
     "BaleUpdateType",

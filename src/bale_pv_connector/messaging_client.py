@@ -11,7 +11,7 @@ Methods
 - SendMessage(peer_id, text, reply_to_message_id=None)
 - UpdateMessage(peer_id, message_id, text) → edit message
 - MessageRead(peer_id, max_id) → mark messages as read
-- StopTyping(peer_id) → stop typing indicator
+- StopTyping(peer_id) → stop typing through the Presence service
 """
 
 import logging
@@ -33,6 +33,7 @@ from .messaging_messages import (
     GetContactsRequest,
 )
 from .ws_client import BaleWebSocketClient
+from .exceptions import BaleRequestUnconfirmedError
 
 logger = logging.getLogger("bale_pv_connector.messaging")
 
@@ -79,29 +80,46 @@ class BaleMessagingClient:
         """Close connection."""
         await self.ws.close()
 
+    # How long to await Bale's acceptance. A timeout is NOT a successful send.
+    SEND_ACK_TIMEOUT_SECONDS = 15.0
+
     async def send_message(
         self,
         peer_id: int,
         text: str,
         reply_to_message_id: Optional[int] = None,
         access_hash: Optional[int] = None,
-    ) -> None:
-        """Send a text message to a peer (fire-and-forget).
+        random_id: Optional[int] = None,
+        peer_type: int = 1,
+    ) -> Optional[bytes]:
+        """Send a text message to a peer and return the raw ack bytes.
 
-        Bale server acknowledges SendMessage via an update, not a response.
-        Using send_update avoids waiting for a response that never arrives.
+        Bale pushes new own-messages only to the account's *other* sessions,
+        never back to the originating one, so the SendMessage RPC response is
+        this session's only source of the assigned message rid/date. We
+        therefore send it as a unary request and capture the response. A lost
+        acknowledgement is uncertain delivery, never reported as success.
         """
         req = SendMessageRequest(
             peer_id=peer_id,
+            peer_type=peer_type,
             text=text,
             reply_to_message_id=reply_to_message_id,
             access_hash=access_hash,
+            random_id=random_id,
         )
-        await self.ws.send_update(
-            service_name=self.SERVICE,
-            method="SendMessage",
-            payload=req.serialize(),
-        )
+        try:
+            response = await self.ws.send_request(
+                service_name=self.SERVICE,
+                method="SendMessage",
+                payload=req.serialize(),
+                timeout=self.SEND_ACK_TIMEOUT_SECONDS,
+            )
+        except TimeoutError as exc:
+            raise BaleRequestUnconfirmedError("SendMessage acknowledgement timeout") from exc
+        if response is None:
+            raise BaleRequestUnconfirmedError("SendMessage acknowledgement missing")
+        return response
 
     async def update_message(
         self,
@@ -128,14 +146,16 @@ class BaleMessagingClient:
         self,
         peer_id: int,
         message_ids: List[int],
+        just_mine: bool = False,
     ) -> bytes:
-        """Delete one or more messages.
+        """Delete one or more messages for everyone by default.
 
         Returns the raw protobuf response bytes.
         """
         req = DeleteMessageRequest(
             peer_id=peer_id,
             message_ids=message_ids,
+            just_mine=just_mine,
         )
         return await self.ws.send_request(
             service_name=self.SERVICE,
@@ -147,6 +167,8 @@ class BaleMessagingClient:
         self,
         peer_id: int,
         max_id: int,
+        peer_type: int = 1,
+        access_hash: int = 0,
     ) -> bytes:
         """Mark messages as read up to max_id.
 
@@ -155,6 +177,8 @@ class BaleMessagingClient:
         req = MessageReadRequest(
             peer_id=peer_id,
             max_id=max_id,
+            peer_type=peer_type,
+            access_hash=access_hash,
         )
         return await self.ws.send_request(
             service_name=self.SERVICE,
@@ -162,11 +186,11 @@ class BaleMessagingClient:
             payload=req.serialize(),
         )
 
-    async def stop_typing(self, peer_id: int) -> None:
+    async def stop_typing(self, peer_id: int, peer_type: int = 1) -> None:
         """Send stop typing indicator (fire-and-forget)."""
-        req = StopTypingRequest(peer_id=peer_id)
-        await self.ws.send_update(
-            service_name=self.SERVICE,
+        req = StopTypingRequest(peer_id=peer_id, peer_type=peer_type)
+        await self.ws.send_request(
+            service_name="bale.presence.v1.Presence",
             method="StopTyping",
             payload=req.serialize(),
         )
@@ -197,7 +221,7 @@ class BaleMessagingClient:
         self,
         peer_id: int,
         peer_type: int = 1,
-        date: int = 0,
+        date: int = (1 << 64) - 1,
         limit: int = 50,
         load_mode: int = 2,
     ) -> bytes:
@@ -246,8 +270,10 @@ class BaleMessagingClient:
         thumb: Optional[Any] = None,
         ext: Optional[Any] = None,
         peer_access_hash: int = 0,
-    ) -> None:
-        """Send a document/media message (fire-and-forget).
+        random_id: Optional[int] = None,
+        peer_type: int = 1,
+    ) -> Optional[bytes]:
+        """Send a document/media message and return the raw ack bytes.
 
         ``file_access_hash`` is the access_hash returned by
         GetNasimFileUploadUrl for this specific file and belongs in the
@@ -255,6 +281,10 @@ class BaleMessagingClient:
         access_hash (used to build an ExPeer in SendMessageRequest) and is
         kept separate so the server can authenticate both the file reference
         and the target peer independently.
+
+        Like ``send_message`` this awaits the SendMessage response (which
+        carries the assigned rid/date). An acknowledgement timeout is uncertain
+        delivery and raises; it must not fabricate a successful media send.
         """
         doc = DocumentMessage(
             file_id=file_id,
@@ -268,15 +298,26 @@ class BaleMessagingClient:
         )
         req = SendMessageRequest(
             peer_id=peer_id,
+            peer_type=peer_type,
             document=doc.serialize(),
+            random_id=random_id,
             reply_to_message_id=reply_to_message_id,
             access_hash=peer_access_hash or None,
         )
-        await self.ws.send_update(
-            service_name=self.SERVICE,
-            method="SendMessage",
-            payload=req.serialize(),
-        )
+        try:
+            response = await self.ws.send_request(
+                service_name=self.SERVICE,
+                method="SendMessage",
+                payload=req.serialize(),
+                timeout=self.SEND_ACK_TIMEOUT_SECONDS,
+            )
+        except TimeoutError as exc:
+            raise BaleRequestUnconfirmedError(
+                "SendMessage(document) acknowledgement timeout"
+            ) from exc
+        if response is None:
+            raise BaleRequestUnconfirmedError("SendMessage(document) acknowledgement missing")
+        return response
 
     async def import_contacts(
         self,

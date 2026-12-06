@@ -1,0 +1,3729 @@
+{
+  "client_version": "0.3.0",
+  "target": "Bale Web 5.11.0 build 189009",
+  "method": "Static source comparison; unit tests are not live protocol conformance tests.",
+  "summary": {
+    "implemented": 27,
+    "missing": 592
+  },
+  "total_reference_rpcs": 619,
+  "endpoints": [
+    {
+      "rpc": "ai.bale.pushak.Push/RegisterGooglePush",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.pushak.Push/RegisterPush",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.pushak.Push/SetConfig",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.pushak.Push/UnregisterAllPushCredentials",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.pushak.Push/UnregisterGooglePush",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.server.Files/FileUploadCancel",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.server.Files/GetFileHashes",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.server.Files/GetNasimFilePublicUrl",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.server.Files/GetNasimFileUploadResume",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "ai.bale.server.Files/GetNasimFileUploadUrl",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "ai.bale.server.Files/GetNasimFileUrl",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "ai.bale.server.Files/GetNasimFileUrls",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "ai.bale.server.Files/GetUploadLimits",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/EnableShowReactionFlag",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/GetMessageReactionsList",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/GetMessagesReactions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/GetMessagesViews",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/GetShowReactionFlag",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/LoadReactions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/MessageReactionsRead",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/MessageRemoveReaction",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.abacus.v1.Abacus/MessageSetReaction",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/AddCustomIncome",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/BuildAudienceQuery",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CalculatePrice",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeAccountState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeAdState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeBonusCodeState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeBusinessLicenseState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeCampaignContentState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeCampaignState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeChannelIncomeOwner",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeChannelShowAdPermissions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeStatusDialogAdOrder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChangeUserDataState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ChannelIncomeGetCredit",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ConvertIncome",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CreateAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CreateAndStartChannelAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CreateAutomatedAudience",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CreateBaleDialogCustomAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CreateBonusCode",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CreateChannelIncomeFactor",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/CreateCustomCampaignPackage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/DeleteCustomIncome",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/EditAccount",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/EditCampaignAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/EditCampaignContent",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/EstimateChannelSponsoredIncome",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/FinishAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/FinishAdV2",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/FinishChannelAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAccountData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAccounts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAccountsByState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetActiveAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetActiveChannelAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAdData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAdDetail",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAdProvider",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAdReport",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAdReportV2",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAdsBySpotAndPlatform",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAdsByStateAndSpot",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAllChannelIncomesFactor",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAllPaymentHistory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAvailableCampaignStartDate",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAwaitingToShowAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetAwaitingToShowChannelAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetBaleCustomAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetBonusCodeData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetBonusCodes",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetBusinessAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetBusinessLicenses",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetBusinessLicensesByPeer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCRMIssues",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCampaignAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCampaignContentById",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCampaignContents",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCampaignData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelEarnMoneyInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelEarnMoneyStatus",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelGraphReport",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelIncomeReport",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelOwnerBankInformation",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelShowAdCategoryFilter",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelShowAdPermissions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelSponsoredIncomeReport",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelUndepositedIncomes",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetChannelsViewReport",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetConfig",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCreditHistory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCreditableAccounts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetCustomIncomes",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetDialogAdOrderDetails",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetDialogAdOrderPaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetFactorEligibleAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetInvoiceContent",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetLegalOrgChannels",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetMyContactPopularChannels",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetOnBoardingChannels",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetOnboardingPeers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetOnboardingPosts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetOnboardingSpotData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetPaidAdsByTime",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetPaymentData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetPendingBusinessLicenses",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetPeriodCapacityData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetUserAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetUserAuthData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetUserCampaigns",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetUserOnboardingScenario",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetUserStatus",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/GetVODContents",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/MergeCustomIncomeRecords",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/MergeIncreaseCreditRecords",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/ModifyCapacity",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/RegisterForEarnMoney",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/RetryFailedAutoSentInvoice",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SendAdminMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SendFactorMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SendInvoiceForPaymentHistoryRecord",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SendLegalOrgChannelIncome",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SetAdTarget",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SetCapacityMaxViews",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SetChannelIncomeSharePercent",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SetChannelInvoiceInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SetChannelOwnerBankInformation",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SetOnBoardingChannels",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SetUserAuthData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/StartAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/StartBaleCustomAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/StartChannelAdFromOrder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/StartFromOrder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/StopAllBaleCustomAds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SubmitChannelAdOrder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SubmitDialogAdOrder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/SubmitPhotoForBaleCustomAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/UpdateBusinessAd",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/UpdateCRMIssue",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/UpdateClick",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/UpdateGroupStatus",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/UpdateView",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.advertisement.v1.Advertisement/UploadFile",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.appzar.v1.Appzar/GetMenuButton",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.appzar.v1.Appzar/GetMiniAppUrl",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.appzar.v1.Appzar/InvokeCustomMethod",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/ChangeLanguage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/ChangePhone",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/DeleteAccount",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/EnableTwoFactorAuthentication",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/GetAuthSessions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/GetBajeBamTicket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/GetBaleTicket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/GetJWTToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/GetTicket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/GetUserIdToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/IsTwoFactorAuthenticationEnabled",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/RecoverPassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/SendChangePhoneVerificationCode",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/SendDeleteAccountVerificationCode",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/SetNewPassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/SignOut",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/SignUp",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/StartPhoneAuth",
+      "status": "implemented",
+      "location": "auth_client.py:82",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/TerminateAllSessions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/TerminateSession",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/ValidateCode",
+      "status": "implemented",
+      "location": "auth_client.py:167",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/ValidatePassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/VerifyEmail",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/VerifyPassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.auth.v1.Auth/VerifyPasswordRecovery",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.balebank.v1.GoldGiftPacket/GetWinnerIDs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.balebank.v1.GoldGiftPacket/OpenGoldGiftPacket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.balebank.v1.GoldGiftPacket/SendGoldGiftPacket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.balebank.v1.GoldWallet/GetBalance",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.balebank.v1.GoldWallet/GetFixIncomeBalance",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/BuyFastCharge",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetCardRemain",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetCardTransferToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetOTPToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetOTPTokenV2",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetOrganizationPaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetPSProxyPaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetPSProxyToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetPayMoneyRequestToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetPaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetPayvandCardList",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetRecentCharges",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetRemainToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetSadadPSPPaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GetTokenInvoice",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.bank.v1.Bank/GrantBankiAccess",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/BuyCharge",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/BuyInternetBundle",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/DeleteRecentChargeOrder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/DeleteRecentInternetBundleOrder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/GetInternetBundleList",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/GetInternetBundlePaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/GetRecentChargeOrders",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/GetRecentInternetBundleOrders",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/GetTopUpChargePaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.charnet.v1.CharnetService/GetVoucherChargePaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.crowdfunding.v1.CrowdFunding/GetParticipants",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.crowdfunding.v1.CrowdFunding/GetTotalPaidAmount",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.fanoos.v1.fanoos/Send",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.fanoos.v1.fanoos/SendBatch",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/EditCustomServices",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetAdvertisementBot",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetBotBanners",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetBotsByCategory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetCategorizedBots",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetCustomServices",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetRecommendedBots",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetRecommendedServices",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetServices",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetTrendBots",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/GetUserRepeatedBots",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.garson.v1.Garson/SearchServices",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ghasedak.v1.GhasedakService/GetDiff",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ghasedak.v1.GhasedakService/GetRoutesStates",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.giftpacket.v1.GiftPacket/OpenGiftPacket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.giftpacket.v1.GiftPacket/SendGiftPacketWithWallet",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/AddDiscussionGroupAdmin",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/CreateGroup",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/CreateGroupWelcomeMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/DeleteGroupWelcomeMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/EditChannelNick",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/EditGroupAbout",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/EditGroupAvatar",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/EditGroupDefaultCardNumber",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/EditGroupWelcomeMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/FetchGroupAdmins",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetBannedUsers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetCanSeeMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetFullGroup",
+      "status": "implemented",
+      "location": "groups_client.py:85",
+      "assessment": "GroupOutPeer serialization now preserves access_hash and a high-level wrapper exists."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetGroupDefaultCardNumber",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetGroupInviteURL",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetGroupMembersCount",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetGroupPreview",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetGroupRecommendations",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetGroupWelcomeMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetMemberPermissions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetMutualGroups",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetMyGroups",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/GetPins",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/InviteUser",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/InviteUsers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/JoinGroup",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/JoinPublicGroup",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/KickUser",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/LeaveGroup",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/LoadFullGroups",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/LoadGroupAvatars",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/LoadGroups",
+      "status": "implemented",
+      "location": "groups_client.py:61",
+      "assessment": "High-level client now uses repeated GroupOutPeer objects in field 1."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/LoadMembers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/MakeUserAdmin",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/PinMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/RemoveDiscussionGroup",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/RemoveGroupAvatar",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/RemovePin",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/RemoveSinglePin",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/RemoveUserAdmin",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/RevokeInviteURL",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetAvailableReactions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetCanSeeHistory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetCanSeeMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetDiscussionGroup",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetGroupDefaultPermissions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetMemberCustomTitle",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetMemberPermissions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetMessageCategories",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetRestriction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetSignMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetSlowMode",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/SetTopics",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.groups.v1.Groups/TransferOwnership",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetBotGroupPermissions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetBotInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetBotWhiteList",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetBots",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetInlineBotResults",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetPaymentDetails",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetUserContext",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/GetWebappHash",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/InvokeCustomAction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/SendAuthenticatedInlineCallBackData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/SendInlineCallBackData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/SendInlineCallback",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ketf.v1.Ketf/SendMiniAppData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CashOut",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/Charge",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CheckChargePermission",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CreateKifpool",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CryptoCashOut",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CryptoInvoice",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CryptoPurchase",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CryptoRefund",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/CryptoTransfer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/FeeInquiry",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetChargePaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetCredit",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetCryptoChargePaymentToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetKifpoolOwner",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetKifpoolPointBalance",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetKifpoolPointDetails",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetKifpoolPointSummery",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetKifpoolTransactionPoint",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/GetMyKifpools",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/Invoice",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/PayForMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/Purchase",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/PurchaseMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/PurchaseMessageWithCharge",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/PurchaseWithCharge",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/Transfer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/UpgradeKifpool",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/VerifyCashOutKifpool",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.kifpool.v1.Kifpool/VerifyPurchaseMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/GetMessageUpvoters",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/GetMyUpvotes",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/GetSimilarPosts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/LoadCategories",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/LoadCategoryFeedMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/RevokeUpvotedPost",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/SetPostInterest",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.magazine.v1.Magazine/UpvotePost",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/AcceptCampaignMarket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/AcceptMarketJoinRequest",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/CreateMarketJoinRequest",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/CreateTag",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetCategoriesList",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetCategoryMarkets",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetCategoryProducts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetIndexedProducts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetMarket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetMarketJoinRequests",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetMarketsPendingJoinRequest",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetNumberOfSales",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetOnboardingStatus",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetPendingCampaignMarkets",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetStores",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetTags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetTopMarkets",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/GetYaldaStores",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/RejectCampaignMarket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/RejectMarketJoinRequest",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/SetGenericDeepLinks",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/SetMarketBanners",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/SetOnboardingData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/SetPopularSearches",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/SubmitMarketFeedback",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.market.v1.Market/UpdateMarketInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.maviz.v1.MavizStream/GetDifference",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.maviz.v1.MavizStream/SubscribeToThreadUpdates",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.maviz.v1.MavizStream/SubscribeToUpdates",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.maviz.v1.MavizStream/UnsubscribeFromThreadUpdates",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/AcceptCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/AnswerCallJoinRequest",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/DeleteCallLogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/DeleteStream",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/DiscardCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/FinishRtcStatsUpload",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/GenerateCallLink",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/GetCallLinkDetails",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/GetCallLogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/GetCallState",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/GetGroupCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/GetOngoingCalls",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/GetWssURL",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/InviteToCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/JoinGroupCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/LeaveGroupCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/MuteParticipant",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/ReceiveCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/RemoveParticipant",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/SendCallReaction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/SetLinkTitle",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/StartCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/StartGroupCall",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/StartRecording",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/StartRtcStatsUpload",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/StartStream",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/StopRecording",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/SubmitCallFeedback",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/TakeCallAction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.meet.v1.Meet/UpdateLayout",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.message_stream.v1.MessageStream/CancelMessageStream",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.message_stream.v1.MessageStream/ReceiveMessageStream",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/ArchiveDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/ClearChat",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/ClearTopic",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/CreateReservedFolder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/CreateThread",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/CreateTopic",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/DeleteChat",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/DeleteFolder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/DeleteMessage",
+      "status": "implemented",
+      "location": "messaging_client.py:145",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/DeleteTopic",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/EditFolder",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/EditTopic",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/FetchProtectedMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/ForwardMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/GetDiscussionMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/GetMessagesRepliesInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/GetTopicByID",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/GetTopics",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadDialogs",
+      "status": "implemented",
+      "location": "messaging_client.py:198",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadFolderDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadFolders",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadGroupedDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadHistory",
+      "status": "implemented",
+      "location": "messaging_client.py:220",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadPeerDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadPeers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadPinnedMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/LoadReplies",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/MarkDialogsAsRead",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/MarkDialogsAsUnread",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/MentionRead",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/MessageRead",
+      "status": "implemented",
+      "location": "messaging_client.py:166",
+      "assessment": "Typed request now writes exPeer to field 3 as required by the extracted schema."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/MessageReceived",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/PinDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/PinMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/PinTopics",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/ReorderFolders",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/ReorderPinnedDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/ReorderPinnedTopics",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/SendMessage",
+      "status": "implemented",
+      "location": "messaging_client.py:86",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/SendMultiMediaMessage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/SetTopicsView",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/UnArchiveDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/UnPinMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/UnpinDialogs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/UnpinTopics",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.messaging.v2.Messaging/UpdateMessage",
+      "status": "implemented",
+      "location": "messaging_client.py:124",
+      "assessment": "Typed request now uses the extracted peer/rid/updatedMessage fields without the former extra field 6."
+    },
+    {
+      "rpc": "bale.microbanki.v1.MicroBanki/GetBamServiceToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.microbanki.v1.MicroBanki/GetMoneyRequestDetails",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.microbanki.v1.MicroBanki/GetMoneyRequestPaymentList",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.organizations.v1.Organizations/GetUserOrganizationInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.organizations.v1.Organizations/GetUserOrganizationalContacts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/AddDetailToTransaction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/AddTransactionTags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/AddUserTags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/FilterTaggedTransactions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/GetSubTransactions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/GetTransactionTags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/GetUserAccounts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/GetUserTags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/LoadTransactions",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/LoadTransactionsByIDs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/RemoveTransaction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/RemoveTransactionTags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/RemoveUserTags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pfm.v1.Pfm/ReviveTransaction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pishvaz.v1.Pishvaz/GetMarketingToolsConfig",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pishvaz.v1.Pishvaz/GetOnboardingPageData",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.pishvaz.v1.Pishvaz/SetMarketingToolAction",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.poll.v1.Poll/ClosePoll",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.poll.v1.Poll/CreatePoll",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.poll.v1.Poll/GetFullPollResult",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.poll.v1.Poll/GetPollResults",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.poll.v1.Poll/Vote",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/GetContactsPresences",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/GetGroupMembersPresences",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/GetGroupOnlineCount",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/GetUsersPresence",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/SetOnline",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/StopTyping",
+      "status": "implemented",
+      "location": "messaging_client.py:189",
+      "assessment": "Uses the correct Presence service and peer/typingType fields."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/SubscribeFromGroupOnline",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/SubscribeFromOnline",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/SubscribeToGroupOnline",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/SubscribeToOnline",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.presence.v1.Presence/Typing",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.ramz.v1.Ramz/CheckPassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ramz.v1.Ramz/CheckPasswordSet",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ramz.v1.Ramz/DeletePassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ramz.v1.Ramz/ForgetPassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ramz.v1.Ramz/SendOTP",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.ramz.v1.Ramz/SetPassword",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.recommender.v1.Recommender/GetChannelRecommendations",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.recommender.v1.Recommender/GetGroupsRecommendation",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.recommender.v1.Recommender/GetRelatedChannels",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.recommender.v1.Recommender/GetRelatedGroups",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.report.v1.Report/ReportDismiss",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.report.v1.Report/ReportInappropriateContent",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/AddDestinationCards",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/AddNewCards",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/DeliverOtp",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/EditCardExpirationDate",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/EnrollNewCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/GetCards",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/GetDefaultCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/GetDestinationCardInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/GetDestinationCards",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/ReactivateApp",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/RemoveCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/RemoveDefaultCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/RemoveDestinationCards",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/SetDefaultCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.sap.v1.Sap/TransferMoneyByCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.schedule.v1.Scheduler/ExecuteTaskNow",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.schedule.v1.Scheduler/ListTasks",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.schedule.v1.Scheduler/PeersWithScheduleTask",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.schedule.v1.Scheduler/ReScheduleTask",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.schedule.v1.Scheduler/ScheduleTask",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.schedule.v1.Scheduler/UnScheduleTask",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/GetChannelTopHashtags",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/RecommendPeer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchContent",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchDialog",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchMarket",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchMarketPopular",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchMedia",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchMembers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchMessageMore",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchMessages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchPeer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchProduct",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/SearchPublicContent",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.search.v1.Search/UpdateSearchContentClick",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.shared_media.v1.SharedMediaService/GetActiveSharedMedia",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.shared_media.v1.SharedMediaService/LoadMedia",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/AddBotStory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/AddChannelStory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/AddStory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/CanAddBotStory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/CheckLinkValidity",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetAllStories",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetBotStories",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetChannelStories",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetDefaultStoryBackgrounds",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetMostPopularStories",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetStories",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetStoriesByList",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetStoryById",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetStoryReactionEmojis",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetStoryWidgets",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetUserPrivacyConfig",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetUserStoryConfig",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetViewers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/GetViewersCount",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/ReactToStory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/RemoveStory",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/SetUserPrivacyConfig",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.story.v1.Story/SetUserStoryConfig",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.timche.v1.Timche/AskBotReviewCallback",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.timche.v1.Timche/GetBotPage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.timche.v1.Timche/GetHomePage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.timche.v1.Timche/GetSectionPage",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.timche.v1.Timche/SubmitReview",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.tldr.v1.TLDR/GetLinkPreview",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.tldr.v1.TLDR/GetLinkSummary",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.top_peer.v1.TopPeer/GetTopPeer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.top_peer.v1.TopPeer/RemovePeer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.turing.v1.AI/GetTranscript",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.turing.v1.AI/SendEvent",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/AddCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/AddContact",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.users.v1.Users/BlockUser",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/ChangeDefaultCardNumber",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/ChangePhoneNumber",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/CheckNickName",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/ConfirmPhoneNumber",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditAbout",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditAvatar",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditBirthDate",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditMyPreferredLanguages",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditMyTimeZone",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditName",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditNickName",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditSex",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/EditUserLocalName",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/GetContacts",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.users.v1.Users/GetFullUser",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.users.v1.Users/GetUserFullPrivacy",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/GetUserPrivacyStatus",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/GetUsersDefaultCardNumber",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/ImportContacts",
+      "status": "implemented",
+      "location": "messaging_client.py:322",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.users.v1.Users/IsNameAllowed",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/LoadAvatars",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/LoadBlockedUsers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/LoadFullUsers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/LoadFullUsersSequentially",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/LoadUsers",
+      "status": "implemented",
+      "location": "messaging_client.py:242",
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.users.v1.Users/NotifyAboutDeviceInfo",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/RemoveAvatar",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/RemoveContact",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.users.v1.Users/RemoveDefaultCardNumber",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/ResetContacts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/SearchContacts",
+      "status": "implemented",
+      "location": null,
+      "assessment": "Typed async request builder and service-client path implemented. Static schema comparison only; live conformance is not implied."
+    },
+    {
+      "rpc": "bale.users.v1.Users/SetUserPrivacyStatus",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.users.v1.Users/UnblockUser",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Configs/EditParameter",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Configs/GetInAppUpdate",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Configs/GetParameters",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/AddGif",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/AddStickerCollection",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/AddStickerPack",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/GetSavedGifs",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/LoadOwnStickers",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/LoadStickerCollection",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/LoadStickerWebps",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/RemoveGif",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/RemoveStickerCollection",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/RemoveStickerPack",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.v1.Images/UseGif",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/ActivateWallet",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/CashOutFromWallet",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/GetMyWallets",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/GetPaymentTokenByCard",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/GetWalletChargeToken",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/GetWalletContracts",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/GetWalletInvoice",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/PayByWallet",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/PayMoneyRequestByWallet",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/VerifyCashOut",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/VerifyPeer",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    },
+    {
+      "rpc": "bale.wallet.v1.Wallet/VerifyQRCode",
+      "status": "missing",
+      "location": null,
+      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+    }
+  ],
+  "raw_transport_rpcs": 619,
+  "typed_rpcs": 27,
+  "unit_tests": "73 passed"
+}

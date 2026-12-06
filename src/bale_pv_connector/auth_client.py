@@ -65,7 +65,7 @@ class BaleAuthClient(BaleBaseClient):
     # API key discovered from web.bale.ai JS bundle
     # These may need to be updated if Bale rotates them
     DEFAULT_API_KEY = "C28D46DC4C3A7A26564BFCC48B929086A95C93C98E789A19847BEE8627DE4E7D"
-    DEFAULT_APP_ID = "f9283dba-0645-483a-9ca8-b87c1d0f0344"
+    DEFAULT_APP_ID = 4
 
     def _method(self, name: str) -> RpcMethod:
         return RpcMethod(service_name=self.SERVICE, method_name=name)
@@ -85,7 +85,7 @@ class BaleAuthClient(BaleBaseClient):
         device_title: str = "Desktop Client",
         send_code_type: int = 0,
         api_key: Optional[str] = None,
-        app_id: Optional[str] = None,
+        app_id: Optional[int] = None,
         preferred_languages: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         """
@@ -106,16 +106,7 @@ class BaleAuthClient(BaleBaseClient):
             BaleAuthError: If the phone number is invalid or rate limited
         """
         api_key = api_key or self.DEFAULT_API_KEY
-        app_id_val = app_id or self.DEFAULT_APP_ID
-
-        # Convert app_id UUID to int if needed, or keep as string
-        # The JS sends app_id as a UUID string but the protobuf field is int32
-        # Looking at the JS: appId is passed as `a.id` which might be an int
-        # For now try 0 since the web client sends app_id=0 in some cases
-        try:
-            app_id_int = int(app_id_val)
-        except (ValueError, TypeError):
-            app_id_int = 0
+        app_id_int = self.DEFAULT_APP_ID if app_id is None else app_id
 
         device_hash = self._generate_device_hash(phone_number)
 

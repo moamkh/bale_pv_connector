@@ -33,7 +33,9 @@ WebSocket Update Frame Structure:
     9: channelPeer (Peer)
 
 Message (G):
+    3: deletedMessage (empty marker message)
     4: documentMessage (Document)
+    7: JSON app payload (location or shared contact)
     12: stickerMessage (StickerMessage)
     15: textMessage (TextMessage)
 
@@ -82,12 +84,93 @@ AudioMetadata:
     6: album? (string)
 """
 
+import json
 import logging
+import math
 from typing import Any, Dict, List, Optional
 
 from .protobuf_wire import ProtobufParser
 
 logger = logging.getLogger("bale_pv_connector.updates")
+
+
+def _parse_location_message(data: bytes) -> Optional[Dict[str, Any]]:
+    """Decode Bale's field-7 JSON payload and expose a usable map link."""
+    try:
+        payload_bytes = ProtobufParser(data).parse().get(1, [None])[0]
+        if not isinstance(payload_bytes, bytes):
+            return None
+        payload = json.loads(payload_bytes.decode("utf-8"))
+        if not isinstance(payload, dict) or payload.get("dataType") != "location":
+            return None
+        location = payload.get("data", {}).get("location")
+        if not isinstance(location, dict):
+            return None
+        latitude = location.get("latitude")
+        longitude = location.get("longitude")
+        if (
+            isinstance(latitude, bool) or isinstance(longitude, bool)
+            or not isinstance(latitude, (int, float))
+            or not isinstance(longitude, (int, float))
+            or not math.isfinite(latitude) or not math.isfinite(longitude)
+            or not -90 <= latitude <= 90
+            or not -180 <= longitude <= 180
+        ):
+            return None
+        return {
+            "text": (
+                "Location: https://www.google.com/maps/search/"
+                f"?api=1&query={latitude}%2C{longitude}"
+            ),
+            "message_type": "location",
+        }
+    except (UnicodeDecodeError, ValueError, TypeError, AttributeError, IndexError):
+        return None
+
+
+def _parse_contact_message(data: bytes) -> Optional[Dict[str, Any]]:
+    """Decode a shared contact without exposing it as sender identity metadata."""
+    try:
+        payload_bytes = ProtobufParser(data).parse().get(1, [None])[0]
+        if not isinstance(payload_bytes, bytes):
+            return None
+        payload = json.loads(payload_bytes.decode("utf-8"))
+        if not isinstance(payload, dict) or payload.get("dataType") != "contact":
+            return None
+        app_data = payload.get("data")
+        if not isinstance(app_data, dict):
+            return None
+        contact = app_data.get("contact")
+        if not isinstance(contact, dict):
+            return None
+        name = contact.get("name")
+        phones = contact.get("phones", [])
+        emails = contact.get("emails", [])
+        if (
+            not isinstance(name, str)
+            or not isinstance(phones, list)
+            or not isinstance(emails, list)
+            or any(not isinstance(value, str) for value in (*phones, *emails))
+        ):
+            return None
+
+        def clean_values(values: List[str]) -> List[str]:
+            return list(dict.fromkeys(value for raw in values if (value := raw.strip())))
+
+        phones = clean_values(phones)
+        emails = clean_values(emails)
+        name = name.strip()
+        if not name and not phones and not emails:
+            return None
+        lines = [f"Contact: {name or 'Shared contact'}"]
+        if phones:
+            lines.append(f"Phones: {', '.join(phones)}")
+        if emails:
+            lines.append(f"Emails: {', '.join(emails)}")
+        return {"text": "\n".join(lines), "message_type": "contact"}
+    except (UnicodeDecodeError, ValueError, TypeError, AttributeError, IndexError):
+        return None
+
 
 # Known WebSocket message-wrapper field numbers observed in live captures.
 # Field 55 is the classic UpdateMessage; other fields carry settings,
@@ -104,6 +187,12 @@ class BaleUpdateType:
     NEW_MESSAGE = 55
     APP_SETTINGS = 131
     CHANNEL_MESSAGE = 162
+    # Web Bale sends an album / batch of ordinary media messages in this
+    # wrapper. It is adjacent to call-signalling fields but is not a call.
+    MEDIA_BATCH = 52815
+    # Web Bale emits message deletions as a dedicated high-numbered update.
+    # The payload contains field 1 = {original_date, rid} and field 2 = Peer.
+    DELETE_MESSAGE = 54341
     # Seen in recent captures: call-signaling field numbers are not a tight block.
     CALL_SIGNALING_START = 52805
     CALL_SIGNALING_END = 52832
@@ -134,7 +223,7 @@ KNOWN_WRAPPER_FIELDS: set[int] = {
     2627,
     54323,
     54335,
-    54341,
+    BaleUpdateType.DELETE_MESSAGE,
 }
 
 
@@ -371,6 +460,26 @@ def _parse_message_content(data: bytes) -> Optional[Dict[str, Any]]:
     try:
         fields = ProtobufParser(data).parse()
 
+        # Field 3 = deletedMessage. The current Bale web protobuf defines this
+        # as an empty marker message; the enclosing UpdateMessage/ChannelMessage
+        # retains the original rid and peer needed to locate the Chatwoot row.
+        # Check key presence rather than truthiness because the payload is
+        # normally zero bytes.
+        if 3 in fields:
+            return {
+                "text": "",
+                "message_type": "deleted",
+                "deleted": True,
+            }
+
+        # Field 7 wraps a JSON app payload. Live Bale location and shared-contact
+        # cards use the same nested field-1 UTF-8 JSON envelope.
+        app_bytes = fields.get(7, [None])[0]
+        if isinstance(app_bytes, bytes):
+            app_content = _parse_location_message(app_bytes) or _parse_contact_message(app_bytes)
+            if app_content:
+                return app_content
+
         # Field 4 = documentMessage (media: photo, video, audio, doc, etc.)
         doc_bytes = fields.get(4, [None])[0]
         if doc_bytes and isinstance(doc_bytes, bytes):
@@ -401,11 +510,115 @@ def _parse_message_content(data: bytes) -> Optional[Dict[str, Any]]:
             text = _parse_text_message(text_bytes)
             if text:
                 return {"text": text, "message_type": "text"}
+        if fields:
+            # The message body exists but uses a content type we do not parse
+            # (e.g. ServiceMessage for the "<name> joined Bale" notice that Bale
+            # pushes when a contact registers).
+            # Tag it so downstream consumers can treat it as a non-displayable
+            # service notice instead of posting an empty message.
+            logger.info(
+                "bale_ws_message_content_unsupported fields=%s data_len=%s",
+                sorted(fields.keys()),
+                len(data),
+            )
+            return {"text": "", "message_type": "unsupported"}
         logger.debug("bale_ws_parse_message_content_empty data_len=%s fields=%s", len(data), list(fields.keys()))
         return {}
     except Exception as exc:
         logger.warning("bale_ws_parse_message_content_failed error=%s data_len=%s", exc, len(data))
         return {}
+
+
+def _parse_media_batch_update(data: bytes) -> List[Dict[str, Any]]:
+    """Parse Web Bale's variable-length media batch (wrapper field 52815).
+
+    A single WebSocket update contains one chat peer and a repeated field-2
+    record for every original message in an album. Each record has its own
+    RID, timestamp, and Message-G-shaped field 4. Emit one normal message
+    event per record so downstream code posts each attachment independently.
+    """
+    try:
+        batch = ProtobufParser(data).parse()
+        peer_bytes = batch.get(1, [None])[0]
+        peer = _parse_peer(peer_bytes) if isinstance(peer_bytes, bytes) else None
+        if not peer or not isinstance(peer.get("id"), int):
+            logger.warning("bale_ws_invalid_media_batch_peer peer=%s", peer)
+            return []
+
+        events: List[Dict[str, Any]] = []
+        for record_bytes in batch.get(2, []):
+            if not isinstance(record_bytes, bytes):
+                continue
+            record = ProtobufParser(record_bytes).parse()
+            sender_uid = record.get(1, [None])[0]
+            rid = record.get(2, [None])[0]
+            date = record.get(3, [None])[0]
+            content_bytes = record.get(4, [None])[0]
+            content = (
+                _parse_message_content(content_bytes)
+                if isinstance(content_bytes, bytes)
+                else None
+            )
+            # A batch can carry unsupported metadata alongside media. Do not
+            # turn those records into blank conversations/messages.
+            if (
+                not isinstance(rid, int)
+                or not isinstance(content, dict)
+                or not content.get("media")
+            ):
+                continue
+            events.append(
+                {
+                    "type": "message",
+                    "sender_uid": sender_uid if isinstance(sender_uid, int) else peer["id"],
+                    "rid": str(rid),
+                    "date": date,
+                    "peer": peer,
+                    **content,
+                }
+            )
+
+        if events:
+            logger.info(
+                "bale_ws_media_batch_parsed peer_id=%s message_count=%s rids=%s",
+                peer["id"],
+                len(events),
+                [event["rid"] for event in events],
+            )
+        return events
+    except Exception as exc:
+        logger.warning("bale_ws_parse_media_batch_failed error=%s", exc)
+        return []
+
+
+def _parse_reply_header(data: bytes) -> Optional[int]:
+    """Return the quoted RID from an UpdateMessage field-7 reply wrapper.
+
+    In observed Web Bale replies, field 1 is a nested message whose field 1
+    is the quoted RID. A forward instead has a peer in field 1 (whose field 1
+    is only the peer type) and usually an original-sender peer in field 2.
+    """
+    try:
+        fields = ProtobufParser(data).parse()
+        # Modern forwards also have a nested RID and quoted content. Field 6
+        # contains a full source peer (type + ID), while observed replies only
+        # contain flags {1: 1}. Do not misclassify quoted replies as forwards.
+        source_bytes = fields.get(6, [None])[0]
+        if isinstance(source_bytes, bytes):
+            source = _parse_peer(source_bytes)
+            if source and source.get("id") is not None:
+                return None
+        reference_bytes = fields.get(1, [None])[0]
+        if not isinstance(reference_bytes, bytes):
+            return None
+        reference = ProtobufParser(reference_bytes).parse()
+        rid = reference.get(1, [None])[0]
+        # A peer type is 1, 2, or 3; Bale message RIDs are large int64s.
+        if isinstance(rid, int) and rid > 2**32 and not fields.get(2):
+            return rid
+    except Exception:
+        pass
+    return None
 
 
 def _parse_forward_header(data: bytes) -> Optional[Dict[str, Any]]:
@@ -428,6 +641,21 @@ def _parse_forward_header(data: bytes) -> Optional[Dict[str, Any]]:
         message_content: Optional[Dict[str, Any]] = None
         if isinstance(msg_bytes, bytes) and msg_bytes:
             message_content = _parse_message_content(msg_bytes)
+
+        # Current Web Bale forward: 1={1: original RID}, 3=sender UID,
+        # 4=original timestamp, 5=content, 6=source chat peer.
+        source_peer_bytes = fields.get(6, [None])[0]
+        source_peer = _parse_peer(source_peer_bytes) if isinstance(source_peer_bytes, bytes) else None
+        if source_peer and message_content is not None:
+            reference_bytes = fields.get(1, [None])[0]
+            reference = ProtobufParser(reference_bytes).parse() if isinstance(reference_bytes, bytes) else {}
+            return {
+                "from_id": fields.get(3, [None])[0],
+                "from_peer": source_peer,
+                "forward_date": fields.get(4, [None])[0],
+                "forward_message_id": reference.get(1, [None])[0],
+                "message": message_content,
+            }
 
         # Try to extract original sender/chat peer info.
         # Field 2 normally carries the original sender; field 1 the original chat.
@@ -815,6 +1043,8 @@ def parse_ws_update(data: bytes) -> Optional[Dict[str, Any]]:
       55: updateMessage (new private/group message)
       131: appSettings (in_app_message_config, drafts, view counts)
       162: channelMessage (channel/broadcast message)
+      52815: mediaBatch (one or more ordinary media messages)
+      54341: deleteMessage (original timestamp/RID + peer)
       52805-52832: callSignaling (voice/video call events)
 
     UpdateMessage (field 55) fields:
@@ -915,13 +1145,15 @@ def parse_ws_update(data: bytes) -> Optional[Dict[str, Any]]:
             rid = update.get(4, [None])[0]
             msg_bytes = update.get(5, [None])[0]
 
-            # Field 7 carries forwarded-message metadata. Parse it explicitly so
-            # we can extract the original attachment/caption and avoid treating
-            # it as a reply-to reference.
+            # Field 7 carries either a reply quote or forwarded-message
+            # metadata. Distinguish the two before parsing forwarded content.
             forward_info: Optional[Dict[str, Any]] = None
             forward_bytes = update.get(7, [None])[0]
+            header_reply_id: Optional[int] = None
             if isinstance(forward_bytes, bytes) and forward_bytes:
-                forward_info = _parse_forward_header(forward_bytes)
+                header_reply_id = _parse_reply_header(forward_bytes)
+                if header_reply_id is None:
+                    forward_info = _parse_forward_header(forward_bytes)
 
             # Field 13 appears to be a reply-to reference message:
             #   {1: reply_to_msg_id (int64), 2: access_hash or peer_id (int64)}
@@ -958,7 +1190,7 @@ def parse_ws_update(data: bytes) -> Optional[Dict[str, Any]]:
             if peer_info:
                 result["peer_info"] = peer_info
 
-            if forward_info and forward_info.get("from_id") is not None:
+            if forward_info and (forward_info.get("message") or forward_info.get("from_id") is not None):
                 result["forward_from"] = {
                     "from_id": forward_info.get("from_id"),
                     "forward_message_id": forward_info.get("forward_message_id"),
@@ -986,11 +1218,11 @@ def parse_ws_update(data: bytes) -> Optional[Dict[str, Any]]:
             # Try to extract reply-to message reference from undocumented fields
             # (common candidates: 6, 7, 8 in UpdateMessage protobuf). Skip field 7
             # when it has already been identified as a forward header.
-            reply_to_msg_id: Optional[int] = None
+            reply_to_msg_id: Optional[int] = header_reply_id
             reply_candidates = [6, 8]
-            if forward_info is None:
+            if forward_info is None and header_reply_id is None:
                 reply_candidates.append(7)
-            for candidate_field in reply_candidates:
+            for candidate_field in (reply_candidates if reply_to_msg_id is None else []):
                 candidate_bytes = update.get(candidate_field, [None])[0]
                 if isinstance(candidate_bytes, bytes) and len(candidate_bytes) >= 2:
                     try:
@@ -1037,8 +1269,9 @@ def parse_ws_update(data: bytes) -> Optional[Dict[str, Any]]:
             # (attachment + caption) is nested inside the forward header.
             if forward_info and forward_info.get("message"):
                 forwarded_content = forward_info["message"]
-                if not result.get("text"):
-                    result["text"] = forwarded_content.get("text", "")
+                if not result.get("text") and forwarded_content.get("text"):
+                    result["text"] = forwarded_content["text"]
+                    result["message_type"] = forwarded_content.get("message_type", "text")
                 if not result.get("media") and forwarded_content.get("media"):
                     result["media"] = forwarded_content["media"]
                     result["message_type"] = forwarded_content.get("message_type", "document")
@@ -1049,6 +1282,56 @@ def parse_ws_update(data: bytes) -> Optional[Dict[str, Any]]:
         channel_bytes = wrapper.get(BaleUpdateType.CHANNEL_MESSAGE, [None])[0]
         if isinstance(channel_bytes, bytes):
             return _apply_ts(_parse_channel_message_update(channel_bytes))
+
+        # Field 52815: Web Bale media album / batch. Keep all child events in
+        # the result; ``parse_ws_updates`` expands them before connector
+        # normalization so each image is delivered to Chatwoot separately.
+        media_batch_bytes = wrapper.get(BaleUpdateType.MEDIA_BATCH, [None])[0]
+        if isinstance(media_batch_bytes, bytes):
+            return _apply_ts(
+                {
+                    "type": "media_batch",
+                    "events": _parse_media_batch_update(media_batch_bytes),
+                }
+            )
+
+        # Field 54341: message deleted from Web Bale. Unlike the older
+        # deletedMessage content marker, this update has no sender or Message G:
+        #   1: {1: original timestamp, 2: rid}
+        #   2: Peer {1: type, 2: id}
+        # The peer and RID are sufficient for the connector/bridge to locate
+        # and soft-delete the corresponding Chatwoot message.
+        delete_bytes = wrapper.get(BaleUpdateType.DELETE_MESSAGE, [None])[0]
+        if isinstance(delete_bytes, bytes):
+            deleted = ProtobufParser(delete_bytes).parse()
+            reference_bytes = deleted.get(1, [None])[0]
+            peer_bytes = deleted.get(2, [None])[0]
+            reference = (
+                ProtobufParser(reference_bytes).parse()
+                if isinstance(reference_bytes, bytes)
+                else {}
+            )
+            rid = reference.get(2, [None])[0]
+            original_date = reference.get(1, [None])[0]
+            peer = _parse_peer(peer_bytes) if isinstance(peer_bytes, bytes) else None
+            if isinstance(rid, int) and peer and isinstance(peer.get("id"), int):
+                return _apply_ts(
+                    {
+                        "type": "message",
+                        "rid": str(rid),
+                        "date": original_date,
+                        "peer": peer,
+                        "text": "",
+                        "message_type": "deleted",
+                        "deleted": True,
+                    }
+                )
+            logger.warning(
+                "bale_ws_invalid_delete_update rid=%s peer=%s",
+                rid,
+                peer,
+            )
+            return None
 
         # Field 19: read/delivery receipt
         status_bytes = wrapper.get(BaleUpdateType.MESSAGE_STATUS, [None])[0]
@@ -1079,6 +1362,22 @@ def parse_ws_update(data: bytes) -> Optional[Dict[str, Any]]:
     except Exception as exc:
         logger.debug("parse_ws_update failed: %s", exc)
         return None
+
+
+def parse_ws_updates(data: bytes) -> List[Dict[str, Any]]:
+    """Return every normalized event carried by one WebSocket frame.
+
+    Most frames contain one event. Web Bale's field-52815 media batches carry
+    an arbitrary number of independent messages and must be fanned out before
+    the connector and Chatwoot bridge process them.
+    """
+    parsed = parse_ws_update(data)
+    if not parsed:
+        return []
+    if parsed.get("type") == "media_batch":
+        events = parsed.get("events")
+        return [event for event in events if isinstance(event, dict)] if isinstance(events, list) else []
+    return [parsed]
 
 
 def parse_update_message(data: bytes) -> Optional[Dict[str, Any]]:

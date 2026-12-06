@@ -29,13 +29,13 @@ SendMessage Payload:
   Field 6 (message): peer (duplicate of Field 1)
 
 UpdateMessage Payload (edit):
-  Inferred: peer, message_id, new message content
+  peer, rid, updatedMessage
 
 MessageRead Payload:
-  Inferred: peer, max_id
+  peer, max_id, exPeer
 
-StopTyping Payload:
-  peer
+StopTyping Payload (Presence service):
+  peer, typingType
 
 File Service (ai.bale.server.Files):
   GetNasimFileUrl request:
@@ -372,6 +372,7 @@ class SendMessageRequest:
     def __init__(
         self,
         peer_id: int,
+        peer_type: int = Peer.PEER_TYPE_USER,
         text: Optional[str] = None,
         document: Optional[bytes] = None,
         random_id: Optional[int] = None,
@@ -379,6 +380,7 @@ class SendMessageRequest:
         access_hash: Optional[int] = None,
     ):
         self.peer_id = peer_id
+        self.peer_type = peer_type
         self.text = text
         self.document = document
         # Use a large random int64 if not provided
@@ -389,16 +391,22 @@ class SendMessageRequest:
     def serialize(self) -> bytes:
         # Use ExPeer when access_hash is available; required for non-contacts.
         if self.access_hash:
-            peer = ExPeer(self.peer_id, access_hash=self.access_hash)
+            peer = ExPeer(self.peer_id, self.peer_type, access_hash=self.access_hash)
         else:
-            peer = Peer(self.peer_id)
+            peer = Peer(self.peer_id, self.peer_type)
         msg = ProtobufMessage()
         msg.add_message(1, peer)
         msg.add_int64(2, self.random_id)
         msg.add_message(3, MessageContent(text=self.text, document=self.document))
         if self.reply_to_message_id is not None:
-            # Field 4: replyTo peer (same type, different message_id as id)
-            msg.add_message(4, Peer(self.reply_to_message_id))
+            # Web Bale's SendMessage field 5 is quotedMessageReference:
+            # {1: conversation peer, 2: quoted message RID}. Field 4 is the
+            # unrelated isOnlyForUser option, so placing a Peer there silently
+            # sends the text without a visible reply.
+            reference = ProtobufMessage()
+            reference.add_message(1, Peer(self.peer_id, self.peer_type))
+            reference.add_int64(2, self.reply_to_message_id)
+            msg.add_message(5, reference)
         # Field 6 is a duplicate peer in captures
         msg.add_message(6, peer)
         return msg.serialize()
@@ -424,7 +432,6 @@ class UpdateMessageRequest:
         # message_id is typically the message to edit (rid field)
         msg.add_int64(2, self.message_id)
         msg.add_message(3, MessageContent(text=self.text))
-        msg.add_message(6, peer)
         return msg.serialize()
 
 
@@ -435,9 +442,11 @@ class DeleteMessageRequest:
         self,
         peer_id: int,
         message_ids: List[int],
+        just_mine: bool = False,
     ):
         self.peer_id = peer_id
         self.message_ids = message_ids
+        self.just_mine = just_mine
 
     def serialize(self) -> bytes:
         peer = Peer(self.peer_id)
@@ -445,37 +454,63 @@ class DeleteMessageRequest:
         msg.add_message(1, peer)
         # rids field is packed repeated int64
         msg.add_packed_int64(2, self.message_ids)
-        msg.add_message(6, peer)
+        # ``justMine`` is a BoolValue wrapper. Its presence is meaningful even
+        # when false: false revokes the message for everyone, which is the
+        # required behavior for a Chatwoot deletion.
+        msg.add_message(
+            4,
+            ProtobufMessage().add_bool(1, self.just_mine),
+            include_empty=True,
+        )
         return msg.serialize()
 
 
 class MessageReadRequest:
     """Request payload for bale.messaging.v2.Messaging/MessageRead"""
 
-    def __init__(self, peer_id: int, max_id: int):
+    def __init__(
+        self,
+        peer_id: int,
+        max_id: int,
+        peer_type: int = Peer.PEER_TYPE_USER,
+        access_hash: int = 0,
+    ):
         self.peer_id = peer_id
         self.max_id = max_id
+        self.peer_type = peer_type
+        self.access_hash = access_hash
 
     def serialize(self) -> bytes:
-        peer = Peer(self.peer_id)
+        peer = (
+            ExPeer(self.peer_id, self.peer_type, self.access_hash)
+            if self.access_hash
+            else Peer(self.peer_id, self.peer_type)
+        )
         msg = ProtobufMessage()
         msg.add_message(1, peer)
         msg.add_int64(2, self.max_id)
-        msg.add_message(6, peer)
+        msg.add_message(3, peer)
         return msg.serialize()
 
 
 class StopTypingRequest:
-    """Request payload for bale.messaging.v2.Messaging/StopTyping"""
+    """Request payload for bale.presence.v1.Presence/StopTyping."""
 
-    def __init__(self, peer_id: int):
+    def __init__(
+        self,
+        peer_id: int,
+        peer_type: int = Peer.PEER_TYPE_USER,
+        typing_type: int = 0,
+    ):
         self.peer_id = peer_id
+        self.peer_type = peer_type
+        self.typing_type = typing_type
 
     def serialize(self) -> bytes:
-        peer = Peer(self.peer_id)
+        peer = Peer(self.peer_id, self.peer_type)
         msg = ProtobufMessage()
         msg.add_message(1, peer)
-        msg.add_message(6, peer)
+        msg.add_int32(2, self.typing_type)
         return msg.serialize()
 
 
@@ -531,19 +566,19 @@ class GetNasimFileUrlsRequest:
     """Request for ai.bale.server.Files/GetNasimFileUrls.
 
     Fields:
-      1: peer (Peer)
-      2: files (repeated File)
+      1: files (repeated File)
+      2: ciphertext (bool)
     """
 
-    def __init__(self, peer_id: int, files: List[Dict[str, int]]):
-        self.peer_id = peer_id
+    def __init__(self, files: List[Dict[str, int]], ciphertext: bool = False):
         self.files = files
+        self.ciphertext = ciphertext
 
     def serialize(self) -> bytes:
         msg = ProtobufMessage()
-        msg.add_message(1, Peer(self.peer_id))
         for f in self.files:
-            msg.add_message(2, File(f["file_id"], f["access_hash"], f.get("file_storage_version", 0)))
+            msg.add_message(1, File(f["file_id"], f["access_hash"], f.get("file_storage_version", 0)))
+        msg.add_bool(2, self.ciphertext)
         return msg.serialize()
 
 
@@ -584,6 +619,9 @@ class GetNasimFileUploadUrlRequest:
         access_hash: int = 0,
         crc: int = 0,
         chunk_size: int = 0,
+        compressed_size: int = 0,
+        file_kind: int = 0,
+        temporary_lifetime_days: int = 0,
     ):
         self.expected_size = expected_size
         self.crc = crc
@@ -594,6 +632,9 @@ class GetNasimFileUploadUrlRequest:
         self.access_hash = access_hash
         self.send_type = send_type
         self.chunk_size = chunk_size
+        self.compressed_size = compressed_size
+        self.file_kind = file_kind
+        self.temporary_lifetime_days = temporary_lifetime_days
 
     def serialize(self) -> bytes:
         msg = ProtobufMessage()
@@ -606,6 +647,9 @@ class GetNasimFileUploadUrlRequest:
         msg.add_message(7, SendTypeValue(self.send_type))
         if self.chunk_size:
             msg.add_int64(8, self.chunk_size)
+        msg.add_int32(9, self.compressed_size)
+        msg.add_int32(10, self.file_kind)
+        msg.add_int32(11, self.temporary_lifetime_days)
         return msg.serialize()
 
 
@@ -706,9 +750,7 @@ class LoadDialogsRequest:
         msg = ProtobufMessage()
         msg.add_int64(1, self.min_date)
         msg.add_int32(2, self.limit)
-        if self.optimizations is not None:
-            for opt in self.optimizations:
-                msg.add_int32(3, opt)
+        msg.add_packed_int32(3, self.optimizations or [], include_empty=True)
         msg.add_int32(4, self.dialog_type)
         msg.add_bool(5, self.exclude_pinned)
         msg.add_int32(6, self.archive_filter)
@@ -730,15 +772,17 @@ class LoadHistoryRequest:
         self,
         peer_id: int,
         peer_type: int = Peer.PEER_TYPE_USER,
-        date: int = 0,
+        date: int = (1 << 64) - 1,
         limit: int = 50,
         load_mode: int = 2,
+        optimizations: Optional[List[int]] = None,
     ):
         self.peer_id = peer_id
         self.peer_type = peer_type
         self.date = date
         self.limit = limit
         self.load_mode = load_mode
+        self.optimizations = optimizations
 
     def serialize(self) -> bytes:
         msg = ProtobufMessage()
@@ -746,6 +790,7 @@ class LoadHistoryRequest:
         msg.add_int64(2, self.date)
         msg.add_int32(4, self.load_mode)
         msg.add_int32(5, self.limit)
+        msg.add_packed_int32(6, self.optimizations or [], include_empty=True)
         return msg.serialize()
 
 

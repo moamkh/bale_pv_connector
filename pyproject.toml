@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "bale_pv_connector"
-version = "0.2.6"
+version = "0.3.0"
 description = "Async-first Python client for Bale Messenger's gRPC-Web + WebSocket API"
 readme = "README.md"
 license = { text = "MIT" }
@@ -52,6 +52,10 @@ packages = ["src/bale_pv_connector"]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 addopts = "-ra -q"
+markers = [
+    "live: requires BALE_LIVE=1 and a saved authenticated Bale session",
+    "live_write: performs mutations and additionally requires BALE_LIVE_ALLOW_WRITES=1",
+]
 
 [tool.mypy]
 python_version = "3.10"

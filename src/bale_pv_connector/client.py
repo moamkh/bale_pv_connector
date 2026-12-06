@@ -36,9 +36,13 @@ from .dialog_parser import (
     parse_load_users_response,
 )
 from .exceptions import BaleAuthError, BaleConnectionError
+from .files_client import BaleFilesClient
 from .groups_client import BaleGroupsClient
 from .messaging_client import BaleMessagingClient
+from .presence_client import BalePresenceClient
+from .reactions_client import BaleReactionsClient
 from .update_parser import parse_ws_update
+from .users_client import BaleUsersClient
 
 logger = logging.getLogger("bale_pv_connector")
 
@@ -71,6 +75,10 @@ class BaleClient:
         self._auth_client = BaleAuthClient(metadata=self.metadata)
         self._messaging_client: Optional[BaleMessagingClient] = None
         self._groups_client: Optional[BaleGroupsClient] = None
+        self._users_client: Optional[BaleUsersClient] = None
+        self._presence_client: Optional[BalePresenceClient] = None
+        self._files_client: Optional[BaleFilesClient] = None
+        self._reactions_client: Optional[BaleReactionsClient] = None
         self._update_queue: asyncio.Queue[bytes] = asyncio.Queue()
 
         if jwt_token:
@@ -134,7 +142,12 @@ class BaleClient:
             metadata=self.metadata,
             update_queue=self._update_queue,
         )
-        self._groups_client = BaleGroupsClient(self._messaging_client.ws)
+        ws = self._messaging_client.ws
+        self._groups_client = BaleGroupsClient(ws)
+        self._users_client = BaleUsersClient(ws)
+        self._presence_client = BalePresenceClient(ws)
+        self._files_client = BaleFilesClient(ws)
+        self._reactions_client = BaleReactionsClient(ws)
 
     @property
     def jwt_token(self) -> Optional[str]:
@@ -170,6 +183,16 @@ class BaleClient:
             return False
         return self._messaging_client.ws.is_connected
 
+    async def call_rpc(self, service: str, method: str, payload: bytes = b"") -> bytes:
+        """Call an endpoint with a caller-serialized protobuf payload.
+
+        This is the raw compatibility layer for methods that do not yet have a
+        typed request builder. It does not validate endpoint-specific fields.
+        """
+        if not self._messaging_client:
+            raise BaleConnectionError("Client is not connected/authenticated")
+        return await self._messaging_client.ws.send_request(service, method, payload)
+
     # ------------------------------------------------------------------
     # Conversations
     # ------------------------------------------------------------------
@@ -195,12 +218,12 @@ class BaleClient:
 
     async def get_groups(
         self,
-        optimizations: Optional[List[int]] = None,
+        group_peers: Optional[List[Dict[str, int]]] = None,
     ) -> List[Dict[str, Any]]:
-        """Fetch the group/channel list."""
+        """Load details for the supplied group/channel peers."""
         if not self._groups_client:
             raise BaleConnectionError("Client is not connected/authenticated")
-        return await self._groups_client.load_groups(optimizations=optimizations)
+        return await self._groups_client.load_groups(group_peers=group_peers)
 
     async def get_history(
         self,
@@ -241,6 +264,88 @@ class BaleClient:
             raise BaleConnectionError("Client is not connected/authenticated")
         raw = await self._messaging_client.get_contacts(contacts_hash=contacts_hash)
         return parse_get_contacts_response(raw)
+
+    def _require_service(self, name: str):
+        client = getattr(self, f"_{name}_client", None)
+        if client is None:
+            raise BaleConnectionError("Client is not connected/authenticated")
+        return client
+
+    async def get_full_user(self, user_id: int, access_hash: int = 0) -> bytes:
+        return await self._require_service("users").get_full_user(user_id, access_hash)
+
+    async def get_full_group(self, group_id: int, access_hash: int = 0) -> bytes:
+        return await self._require_service("groups").get_full_group(group_id, access_hash)
+
+    async def import_contacts(
+        self,
+        phones: List[Dict[str, Any]],
+        optimizations: Optional[List[int]] = None,
+    ) -> bytes:
+        return await self._require_service("users").import_contacts(phones, optimizations)
+
+    async def add_contact(self, uid: int, access_hash: int = 0) -> bytes:
+        return await self._require_service("users").add_contact(uid, access_hash)
+
+    async def remove_contact(self, uid: int, access_hash: int = 0) -> bytes:
+        return await self._require_service("users").remove_contact(uid, access_hash)
+
+    async def search_contacts(
+        self,
+        query: str,
+        optimizations: Optional[List[int]] = None,
+    ) -> bytes:
+        return await self._require_service("users").search_contacts(query, optimizations)
+
+    async def set_online(
+        self,
+        is_online: bool = True,
+        timeout: int = 0,
+        device_type: int = 0,
+        device_category: str = "",
+    ) -> bytes:
+        return await self._require_service("presence").set_online(
+            is_online, timeout, device_type, device_category
+        )
+
+    async def typing(self, peer_id: int, peer_type: int = 1, typing_type: int = 0) -> bytes:
+        return await self._require_service("presence").typing(peer_id, peer_type, typing_type)
+
+    async def subscribe_to_online(self, users: List[Dict[str, int]]) -> bytes:
+        return await self._require_service("presence").subscribe_to_online(users)
+
+    async def subscribe_from_online(self, users: List[Dict[str, int]]) -> bytes:
+        return await self._require_service("presence").subscribe_from_online(users)
+
+    async def get_file_url(
+        self,
+        file_id: int,
+        access_hash: int,
+        file_storage_version: int = 0,
+        ciphertext: bool = False,
+    ) -> bytes:
+        return await self._require_service("files").get_file_url(
+            file_id, access_hash, file_storage_version, ciphertext
+        )
+
+    async def get_file_urls(self, files: List[Dict[str, int]], ciphertext: bool = False) -> bytes:
+        return await self._require_service("files").get_file_urls(files, ciphertext)
+
+    async def get_upload_url(self, **kwargs: Any) -> bytes:
+        return await self._require_service("files").get_upload_url(**kwargs)
+
+    async def set_reaction(self, peer_id: int, rid: int, code: str, **kwargs: Any) -> bytes:
+        return await self._require_service("reactions").set_reaction(peer_id, rid, code, **kwargs)
+
+    async def remove_reaction(self, peer_id: int, rid: int, code: str, **kwargs: Any) -> bytes:
+        return await self._require_service("reactions").remove_reaction(
+            peer_id, rid, code, **kwargs
+        )
+
+    async def get_reaction_list(self, peer_id: int, rid: int, date: int, **kwargs: Any) -> bytes:
+        return await self._require_service("reactions").get_reaction_list(
+            peer_id, rid, date, **kwargs
+        )
 
     # ------------------------------------------------------------------
     # Messaging
@@ -296,6 +401,12 @@ class BaleClient:
         if not self._messaging_client:
             raise BaleConnectionError("Client is not connected/authenticated")
         return await self._messaging_client.message_read(peer_id, max_id)
+
+    async def stop_typing(self, peer_id: int, peer_type: int = 1, typing_type: int = 0) -> bytes:
+        """Clear a peer typing indicator through the presence service."""
+        return await self._require_service("presence").stop_typing(
+            peer_id, peer_type, typing_type
+        )
 
     # ------------------------------------------------------------------
     # Updates

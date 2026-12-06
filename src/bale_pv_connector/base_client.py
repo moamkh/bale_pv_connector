@@ -24,12 +24,12 @@ WS_ENDPOINT_FALLBACK = "wss://maviz-ws.bale.ai"
 
 # Custom headers required by Bale's servers
 DEFAULT_METADATA = {
-    "mt_app_version": "157595",
-    "app_version": "157595",
+    "mt_app_version": "189009",
+    "app_version": "189009",
     "browser_type": "1",
     "mt_browser_type": "1",
-    "browser_version": "148.0.0.0",
-    "mt_browser_version": "148.0.0.0",
+    "browser_version": "158.0.0.0",
+    "mt_browser_version": "158.0.0.0",
     "os_type": "3",
     "mt_os_type": "3",
     "x-grpc-web": "1",

@@ -18,8 +18,12 @@ clients.
 - Phone-number authentication (`StartPhoneAuth` → `ValidateCode`)
 - WebSocket connection with automatic handshake and request/response pairing
 - Fetch dialogs, groups/channels, contacts, users and message history
+- Add, import, remove and search contacts
 - Send, edit, delete and read messages
+- Presence, typing indicators and online subscriptions
+- File URL/upload negotiation and message reactions
 - Real-time updates stream (new messages, read receipts, typing, etc.)
+- Raw WebSocket RPC access for endpoints without typed builders
 - Hand-rolled protobuf wire encoder/decoder (no `.proto` files required)
 
 ## Installation
@@ -99,6 +103,11 @@ bale_pv_connector/
 │   ├── auth_client.py       # Phone auth over gRPC-Web
 │   ├── messaging_client.py  # Messaging RPCs over WebSocket
 │   ├── groups_client.py     # Group/channel RPCs
+│   ├── users_client.py      # User profile and contact RPCs
+│   ├── presence_client.py   # Presence and typing RPCs
+│   ├── files_client.py      # File URL and upload negotiation RPCs
+│   ├── reactions_client.py  # Message reaction RPCs
+│   ├── service_client.py    # Shared async service-client base
 │   ├── ws_client.py         # WebSocket transport + framing
 │   ├── protobuf_wire.py     # Minimal protobuf encoder/decoder
 │   ├── dialog_parser.py     # Response parsers
@@ -117,6 +126,9 @@ bale_pv_connector/
 ```bash
 pytest
 ```
+
+For opt-in authenticated tests with a reusable, gitignored session, see
+[docs/live-testing.md](docs/live-testing.md).
 
 ## License
 

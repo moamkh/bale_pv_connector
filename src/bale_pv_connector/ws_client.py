@@ -455,6 +455,9 @@ class BaleWebSocketClient:
         self._listen_task: Optional[asyncio.Task] = None
         self._req_index = 0
         self._pending_responses: Dict[int, asyncio.Future] = {}
+        # Unix timestamp of the most recently received frame (updates,
+        # heartbeats, pongs, responses). Used for connection health checks.
+        self.last_frame_at: float = 0.0
 
     def _next_index(self) -> int:
         self._req_index += 1
@@ -464,7 +467,7 @@ class BaleWebSocketClient:
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
             ),
         }
         if self.jwt_token:
@@ -553,6 +556,7 @@ class BaleWebSocketClient:
 
     async def _handle_message(self, data: bytes) -> None:
         """Handle incoming WebSocket message."""
+        self.last_frame_at = time.time()
         resp = WsResponse.parse(data)
 
         if resp.handshake_response:
@@ -596,6 +600,7 @@ class BaleWebSocketClient:
                             BaleRpcError(
                                 f"{resp.error.get('code')}: {resp.error.get('message')}",
                                 code=resp.error.get("code"),
+                                delivery_rejected=True,
                             )
                         )
                     else:
@@ -614,12 +619,17 @@ class BaleWebSocketClient:
         timeout: float = 30.0,
     ) -> bytes:
         """Send a unary request and wait for response."""
+        from .exceptions import (
+            BaleRequestNotDispatchedError,
+            BaleRequestUnconfirmedError,
+            BaleRpcError,
+        )
+
         if not self._connected or not self._ws:
-            raise ConnectionError("WebSocket not connected")
+            raise BaleRequestNotDispatchedError("WebSocket not connected")
 
         index = self._next_index()
         future: asyncio.Future = asyncio.get_event_loop().create_future()
-        self._pending_responses[index] = future
 
         req = WsRequest(
             service_name=service_name,
@@ -629,13 +639,41 @@ class BaleWebSocketClient:
             index=index,
         )
 
-        await self._ws.send(req.serialize())
-
+        # Serialize before entering the uncertain transport phase. Once send
+        # starts, even an exception cannot prove that no bytes reached Bale.
+        wire_payload = req.serialize()
+        self._pending_responses[index] = future
         try:
-            return await asyncio.wait_for(future, timeout=timeout)
-        except asyncio.TimeoutError:
+            await self._ws.send(wire_payload)
+            try:
+                return await asyncio.wait_for(future, timeout=timeout)
+            except BaleRpcError:
+                # An explicit server rejection is different from a lost ACK.
+                raise
+            except asyncio.TimeoutError as exc:
+                if method != "SendMessage":
+                    raise TimeoutError(f"Request timeout for {service_name}/{method}") from exc
+                raise BaleRequestUnconfirmedError(
+                    f"Request acknowledgement timeout for {service_name}/{method}"
+                ) from exc
+            except Exception as exc:
+                if method != "SendMessage":
+                    raise
+                raise BaleRequestUnconfirmedError(
+                    f"Request acknowledgement lost for {service_name}/{method}: {exc}"
+                ) from exc
+        except (BaleRpcError, BaleRequestUnconfirmedError):
+            raise
+        except Exception as exc:
+            if method != "SendMessage":
+                raise
+            raise BaleRequestUnconfirmedError(
+                f"Request dispatch unconfirmed for {service_name}/{method}: {exc}"
+            ) from exc
+        finally:
             self._pending_responses.pop(index, None)
-            raise TimeoutError(f"Request timeout for {service_name}/{method}")
+            if not future.done():
+                future.cancel()
 
     async def send_update(
         self,
@@ -674,7 +712,7 @@ class BaleWebSocketClient:
                 return False
 
     async def close(self) -> None:
-        """Close the WebSocket connection and cancel all pending requests.
+        """Close the WebSocket connection and fail all pending requests.
 
         Safe to call multiple times; subsequent calls are no-ops.
         """
@@ -688,8 +726,10 @@ class BaleWebSocketClient:
         if self._ws:
             await self._ws.close()
             self._ws = None
-        # Cancel any in-flight response futures so callers don't hang.
+        # Disconnect is an I/O failure, not cancellation of the caller task.
+        # Cancelling these futures propagates CancelledError into pollers and
+        # can permanently terminate them during a routine reconnect.
         for future in self._pending_responses.values():
             if not future.done():
-                future.cancel()
+                future.set_exception(ConnectionError("Bale WebSocket disconnected"))
         self._pending_responses.clear()
