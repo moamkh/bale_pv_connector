@@ -4,10 +4,18 @@
 class BaleRpcError(Exception):
     """Base exception for Bale RPC errors."""
 
-    def __init__(self, message: str, code: int = None, *, delivery_rejected: bool = False):
+    def __init__(
+        self,
+        message: str,
+        code: int = None,
+        *,
+        details: object = None,
+        delivery_rejected: bool = False,
+    ):
         super().__init__(message)
         self.message = message
         self.code = code
+        self.details = details
         # Only a matched server-side negative ACK establishes definite
         # rejection. A timeout/locally constructed RPC error cannot do so.
         self.delivery_rejected = delivery_rejected

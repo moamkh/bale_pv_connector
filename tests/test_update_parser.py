@@ -29,7 +29,7 @@ def _build_contact_message(payload: object) -> bytes:
     ).serialize()
 
 
-def _build_media_batch_frame(*, peer_id: int, records: list[tuple[int, int, str]]) -> bytes:
+def _build_media_batch_frame(*, peer_id: int, records: list[tuple[int, int, str]], group_id: int | None = None) -> bytes:
     """Build Web Bale field-52815 media batch with any number of photos."""
     batch = ProtobufMessage()
     batch.add_bytes(1, Peer(peer_id).serialize())
@@ -41,6 +41,8 @@ def _build_media_batch_frame(*, peer_id: int, records: list[tuple[int, int, str]
         document.add_string(4, filename)
         document.add_string(5, "image/jpeg")
         document.add_message(11, ProtobufMessage().add_int32(1, 1))
+        if group_id is not None:
+            document.add_message(12, ProtobufMessage().add_int64(1, group_id))
 
         content = ProtobufMessage().add_bytes(4, document.serialize())
         record = ProtobufMessage()
@@ -356,11 +358,22 @@ def test_parse_web_bale_media_batch_fans_out_every_photo() -> None:
         "918273645546372819",
     ]
     assert all(event["peer"] == {"type": 1, "id": 1694458917} for event in events)
+    assert {event["media_group_id"] for event in events} == {"1125873486199994588"}
+    assert [event["media_group_index"] for event in events] == [0, 1, 2, 3]
     assert [event["media"]["file_name"] for event in events] == [
         "first.jpg",
         "second.jpg",
         "third.jpg",
         "fourth.jpg",
+    ]
+
+
+def test_native_bale_album_keeps_its_anchor_before_equal_time_members() -> None:
+    frame = _build_media_batch_frame(peer_id=7, group_id=91,
+                                    records=[(83, 4, 'second.jpg'), (91, 3, 'caption.jpg')])
+    items = parse_ws_updates(frame)
+    assert [(item['rid'], item['media_group_id'], item['media_group_index']) for item in items] == [
+        ('91', '91', 0), ('83', '91', 1),
     ]
 
 
@@ -466,7 +479,34 @@ def _build_service_message_frame(peer_id: int, sender_uid: int, rid: int) -> byt
     return outer.serialize()
 
 
-def test_parse_service_message_update_is_tagged_unsupported() -> None:
+@pytest.mark.parametrize("field", [16, 29, 777])
+def test_unrecognized_customer_content_is_not_a_service_notice(field):
+    from bale_pv_connector.update_parser import _parse_message_content
+
+    body = ProtobufMessage().add_bytes(field, b"opaque customer content")
+    assert _parse_message_content(body.serialize()) == {"message_type": "unsupported", "text": ""}
+
+
+@pytest.mark.parametrize("field", [5, 11])
+def test_service_and_empty_envelopes_are_silent(field):
+    from bale_pv_connector.update_parser import _parse_message_content
+
+    body = ProtobufMessage().add_message(field, ProtobufMessage(), include_empty=True)
+    assert _parse_message_content(body.serialize())["message_type"] == "service"
+
+
+@pytest.mark.parametrize("field", [12, 24])
+def test_sticker_variants_remain_media(field):
+    from bale_pv_connector.update_parser import _parse_message_content
+
+    ref = ProtobufMessage().add_int64(1, 123).add_int64(2, 456)
+    variant = ProtobufMessage().add_message(1, ref)
+    sticker = ProtobufMessage().add_message(3, variant)
+    body = ProtobufMessage().add_message(field, sticker)
+    assert _parse_message_content(body.serialize())["media"]["file_id"] == "123"
+
+
+def test_parse_service_message_update_is_tagged_service() -> None:
     """A message with no displayable content must be tagged, not dropped."""
     frame = _build_service_message_frame(peer_id=456, sender_uid=456, rid=999)
     parsed = parse_ws_update(frame)
@@ -474,5 +514,5 @@ def test_parse_service_message_update_is_tagged_unsupported() -> None:
     assert parsed["type"] == "message"
     assert parsed["sender_uid"] == 456
     assert parsed["text"] == ""
-    assert parsed["message_type"] == "unsupported"
+    assert parsed["message_type"] == "service"
     assert parsed.get("media") is None

@@ -404,6 +404,9 @@ class WsResponse:
                                 else None
                             ),
                         }
+                        details_bytes = fe.get(3, [None])[0]
+                        if isinstance(details_bytes, bytes):
+                            result.error["details"] = ProtobufParser(details_bytes).parse()
                 else:
                     result.response = f2.get(2, [None])[0]
 
@@ -467,7 +470,7 @@ class BaleWebSocketClient:
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"
             ),
         }
         if self.jwt_token:
@@ -600,6 +603,7 @@ class BaleWebSocketClient:
                             BaleRpcError(
                                 f"{resp.error.get('code')}: {resp.error.get('message')}",
                                 code=resp.error.get("code"),
+                                details=resp.error.get("details"),
                                 delivery_rejected=True,
                             )
                         )
@@ -628,6 +632,7 @@ class BaleWebSocketClient:
         if not self._connected or not self._ws:
             raise BaleRequestNotDispatchedError("WebSocket not connected")
 
+        guarded_send = method in {"SendMessage", "SendMultiMediaMessage"}
         index = self._next_index()
         future: asyncio.Future = asyncio.get_event_loop().create_future()
 
@@ -651,13 +656,13 @@ class BaleWebSocketClient:
                 # An explicit server rejection is different from a lost ACK.
                 raise
             except asyncio.TimeoutError as exc:
-                if method != "SendMessage":
+                if not guarded_send:
                     raise TimeoutError(f"Request timeout for {service_name}/{method}") from exc
                 raise BaleRequestUnconfirmedError(
                     f"Request acknowledgement timeout for {service_name}/{method}"
                 ) from exc
             except Exception as exc:
-                if method != "SendMessage":
+                if not guarded_send:
                     raise
                 raise BaleRequestUnconfirmedError(
                     f"Request acknowledgement lost for {service_name}/{method}: {exc}"
@@ -665,7 +670,7 @@ class BaleWebSocketClient:
         except (BaleRpcError, BaleRequestUnconfirmedError):
             raise
         except Exception as exc:
-            if method != "SendMessage":
+            if not guarded_send:
                 raise
             raise BaleRequestUnconfirmedError(
                 f"Request dispatch unconfirmed for {service_name}/{method}: {exc}"

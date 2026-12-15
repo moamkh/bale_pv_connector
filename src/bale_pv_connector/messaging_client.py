@@ -91,8 +91,9 @@ class BaleMessagingClient:
         access_hash: Optional[int] = None,
         random_id: Optional[int] = None,
         peer_type: int = 1,
+        app_card: Optional[bytes] = None,
     ) -> Optional[bytes]:
-        """Send a text message to a peer and return the raw ack bytes.
+        """Send a text or native card message to a peer and return the raw ack bytes.
 
         Bale pushes new own-messages only to the account's *other* sessions,
         never back to the originating one, so the SendMessage RPC response is
@@ -104,6 +105,7 @@ class BaleMessagingClient:
             peer_id=peer_id,
             peer_type=peer_type,
             text=text,
+            app_card=app_card,
             reply_to_message_id=reply_to_message_id,
             access_hash=access_hash,
             random_id=random_id,

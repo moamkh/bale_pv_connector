@@ -340,11 +340,22 @@ def parse_document_message(data: bytes) -> Optional[Dict[str, Any]]:
       3: file_size (int32)
       4: name (string)
       5: mime_type (string)
+      7: extension (audio metadata is nested in field 3)
       8: caption (TextMessage)
     """
     try:
         fields = ProtobufParser(data).parse()
         caption_raw = fields.get(8, [None])[0]
+        grouped_raw = fields.get(12, [None])[0]
+        ext_raw = fields.get(7, [None])[0]
+        duration = None
+        if isinstance(ext_raw, bytes):
+            try:
+                audio_raw = ProtobufParser(ext_raw).parse().get(3, [None])[0]
+                if isinstance(audio_raw, bytes):
+                    duration = ProtobufParser(audio_raw).parse().get(1, [None])[0]
+            except Exception:
+                pass
         return {
             "file_id": fields.get(1, [None])[0],
             "access_hash": fields.get(2, [None])[0],
@@ -352,6 +363,9 @@ def parse_document_message(data: bytes) -> Optional[Dict[str, Any]]:
             "name": _decode_str(fields.get(4, [None])[0]),
             "mime_type": _decode_str(fields.get(5, [None])[0]),
             "caption": parse_text_message(caption_raw) if caption_raw and isinstance(caption_raw, bytes) else None,
+            "group_id": _parse_int64_value(grouped_raw) if isinstance(grouped_raw, bytes) else None,
+            "duration": duration,
+            "ext_raw": ext_raw,
         }
     except Exception as exc:
         logger.debug("parse_document_message failed: %s", exc)
@@ -362,6 +376,12 @@ def parse_message_content(data: bytes) -> Optional[Dict[str, Any]]:
     """Parse Message { documentMessage(4), textMessage(15) }."""
     try:
         fields = ProtobufParser(data).parse()
+        app = fields.get(7, [None])[0]
+        if isinstance(app, bytes):
+            from .update_parser import _parse_contact_message, _parse_location_message
+            card = _parse_contact_message(app) or _parse_location_message(app)
+            if card:
+                return {"type": card["message_type"], "text": card["text"]}
         text_raw = fields.get(15, [None])[0]
         if text_raw and isinstance(text_raw, bytes):
             return {"type": "text", "text": parse_text_message(text_raw)}
@@ -432,7 +452,7 @@ def parse_send_message_response(data: Optional[bytes]) -> Dict[str, Optional[int
     return result
 
 
-def parse_message_container(data: bytes) -> Optional[Dict[str, Any]]:
+def parse_message_container(data: bytes, *, peer: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """Parse MessageContainer.
 
     Fields:
@@ -449,14 +469,22 @@ def parse_message_container(data: bytes) -> Optional[Dict[str, Any]]:
     try:
         fields = ProtobufParser(data).parse()
         message_raw = fields.get(4, [None])[0]
+        from .update_parser import _parse_reply_header
+
+        quoted_raw = fields.get(8, [None])[0]
         edited_at_raw = fields.get(12, [None])[0]
         editor_raw = fields.get(13, [None])[0]
+        grouped_raw = fields.get(14, [None])[0]
+        message = parse_message_content(message_raw) if message_raw and isinstance(message_raw, bytes) else None
         return {
             "sender_uid": fields.get(1, [None])[0],
             "rid": fields.get(2, [None])[0],
             "date": fields.get(3, [None])[0],
             "state": fields.get(5, [None])[0],
-            "message": parse_message_content(message_raw) if message_raw and isinstance(message_raw, bytes) else None,
+            "message": message,
+            "group_id": (_parse_int64_value(grouped_raw) if isinstance(grouped_raw, bytes) else None)
+                        or (message or {}).get("group_id"),
+            "reply_to": _parse_reply_header(quoted_raw, message=message_raw, peer=peer) if isinstance(quoted_raw, bytes) else None,
             "edited_at": _parse_int64_value(edited_at_raw) if edited_at_raw and isinstance(edited_at_raw, bytes) else None,
             "editor_user_id": _parse_int64_value(editor_raw) if editor_raw and isinstance(editor_raw, bytes) else None,
         }
@@ -465,7 +493,7 @@ def parse_message_container(data: bytes) -> Optional[Dict[str, Any]]:
         return None
 
 
-def parse_load_history_response(data: bytes) -> Dict[str, Any]:
+def parse_load_history_response(data: bytes, *, peer: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Parse LoadHistory response.
 
     Response fields:
@@ -477,7 +505,7 @@ def parse_load_history_response(data: bytes) -> Dict[str, Any]:
     try:
         fields = ProtobufParser(data).parse()
         for raw in fields.get(1, []):
-            parsed = parse_message_container(raw) if isinstance(raw, bytes) else None
+            parsed = parse_message_container(raw, peer=peer) if isinstance(raw, bytes) else None
             if parsed:
                 result["history"].append(parsed)
         for raw in fields.get(2, []):

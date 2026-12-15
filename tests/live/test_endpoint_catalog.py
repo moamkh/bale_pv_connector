@@ -35,6 +35,7 @@ LIVE_CASE_COVERED = {
     "ai.bale.server.Files/GetNasimFileUrl",
     "ai.bale.server.Files/GetNasimFileUrls",
     "ai.bale.server.Files/GetNasimFileUploadUrl",
+    "bale.turing.v1.AI/GetTranscript",
     "bale.abacus.v1.Abacus/MessageSetReaction",
     "bale.abacus.v1.Abacus/MessageRemoveReaction",
     "bale.abacus.v1.Abacus/GetMessageReactionsList",

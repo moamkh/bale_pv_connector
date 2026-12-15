@@ -27,6 +27,7 @@ import logging
 from dataclasses import dataclass
 from typing import Any, AsyncIterator, Dict, List, Optional
 
+from .ai_client import BaleAIClient
 from .auth_client import BaleAuthClient
 from .base_client import DEFAULT_METADATA
 from .dialog_parser import (
@@ -39,6 +40,7 @@ from .exceptions import BaleAuthError, BaleConnectionError
 from .files_client import BaleFilesClient
 from .groups_client import BaleGroupsClient
 from .messaging_client import BaleMessagingClient
+from .messaging_messages import DocumentMessage
 from .presence_client import BalePresenceClient
 from .reactions_client import BaleReactionsClient
 from .update_parser import parse_ws_update
@@ -74,6 +76,7 @@ class BaleClient:
         self._last_transaction_hash: str = ""
         self._auth_client = BaleAuthClient(metadata=self.metadata)
         self._messaging_client: Optional[BaleMessagingClient] = None
+        self._ai_client: Optional[BaleAIClient] = None
         self._groups_client: Optional[BaleGroupsClient] = None
         self._users_client: Optional[BaleUsersClient] = None
         self._presence_client: Optional[BalePresenceClient] = None
@@ -91,7 +94,8 @@ class BaleClient:
         self,
         phone_number: str,
         device_title: str = "bale_pv_connector",
-        send_code_type: int = 0,
+        send_code_type: int = 1,
+        options: Optional[List[int]] = None,
     ) -> Dict[str, Any]:
         """Request an SMS code for ``phone_number``.
 
@@ -101,6 +105,7 @@ class BaleClient:
             phone_number=phone_number,
             device_title=device_title,
             send_code_type=send_code_type,
+            options=options,
         )
         self._last_transaction_hash = result.get("transaction_hash", "")
         return result
@@ -143,6 +148,7 @@ class BaleClient:
             update_queue=self._update_queue,
         )
         ws = self._messaging_client.ws
+        self._ai_client = BaleAIClient(ws)
         self._groups_client = BaleGroupsClient(ws)
         self._users_client = BaleUsersClient(ws)
         self._presence_client = BalePresenceClient(ws)
@@ -239,7 +245,7 @@ class BaleClient:
             peer_type=peer_type,
             limit=limit,
         )
-        return parse_load_history_response(raw)
+        return parse_load_history_response(raw, peer={"type": peer_type, "id": peer_id})
 
     async def get_users(
         self,
@@ -333,6 +339,20 @@ class BaleClient:
 
     async def get_upload_url(self, **kwargs: Any) -> bytes:
         return await self._require_service("files").get_upload_url(**kwargs)
+
+    async def get_transcript(
+        self,
+        voice: DocumentMessage,
+        peer_id: int,
+        rid: int,
+        date: int,
+        peer_type: int = 1,
+        access_hash: int = 0,
+        seq: int = 0,
+    ) -> Dict[str, Any]:
+        return await self._require_service("ai").get_transcript(
+            voice, peer_id, rid, date, peer_type, access_hash, seq
+        )
 
     async def set_reaction(self, peer_id: int, rid: int, code: str, **kwargs: Any) -> bytes:
         return await self._require_service("reactions").set_reaction(peer_id, rid, code, **kwargs)

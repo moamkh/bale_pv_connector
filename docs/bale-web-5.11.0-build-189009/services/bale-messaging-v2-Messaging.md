@@ -2,7 +2,7 @@
 
 Bale Web 5.11.0 build 189009 — 46 RPCs.
 
-Statuses refer to `bale_pv_connector` 0.3.0. **Implemented** means a typed request path was found statically. Every RPC is also available through raw `call_rpc` transport; neither claim proves live conformance.
+Statuses refer to `bale_pv_connector` 0.4.0. **Implemented** means a typed request path was found statically. Every RPC is also available through raw `call_rpc` transport; neither claim proves live conformance.
 
 ## ArchiveDialogs
 

@@ -1,7 +1,7 @@
 # Bale Web 5.11.0 API documentation
 
 Target: **web.bale.ai 5.11.0, build 189009**.
-Client assessed: **bale_pv_connector 0.3.0**.
+Client assessed: **bale_pv_connector 0.4.0**.
 
 > Unofficial private RPC API. This is not Bale's public Bot API. Authentication, feature flags, and server authorization still apply.
 

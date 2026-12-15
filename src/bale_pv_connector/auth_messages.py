@@ -8,7 +8,7 @@ Field numbers and types extracted from protobuf encoder/decoder functions.
 
 from typing import Dict, List, Optional
 
-from .protobuf_wire import ProtobufMessage, ProtobufParser
+from .protobuf_wire import ProtobufMessage, ProtobufParser, decode_varint
 
 
 class StartPhoneAuthRequest:
@@ -38,7 +38,7 @@ class StartPhoneAuthRequest:
         time_zone: Optional[str] = None,
         preferred_languages: Optional[List[str]] = None,
         imei_list: Optional[bytes] = None,
-        send_code_type: int = 0,
+        send_code_type: int = 1,
         options: Optional[List[int]] = None,
     ):
         self.phone_number = phone_number
@@ -50,7 +50,7 @@ class StartPhoneAuthRequest:
         self.preferred_languages = preferred_languages or []
         self.imei_list = imei_list
         self.send_code_type = send_code_type
-        self.options = options or []
+        self.options = [0, 1] if options is None else options
 
     def serialize(self) -> bytes:
         msg = ProtobufMessage()
@@ -68,8 +68,8 @@ class StartPhoneAuthRequest:
         if self.imei_list is not None:
             msg.add_bytes(8, self.imei_list)
         msg.add_int32(9, self.send_code_type)
-        for opt in self.options:
-            msg.add_int32(10, opt)
+        if self.options:
+            msg.add_packed_int32(10, self.options)
         return msg.serialize()
 
 
@@ -83,11 +83,11 @@ class StartPhoneAuthResponse:
       3. activation_type           int32       (tag=24)
       4. is_imei_ok                bool        (tag=32)
       5. sent_code_type            int32       (tag=40)
-      6. code_expiration_date      Timestamp   (tag=50)
+      6. code_expiration_date      Int64Value  (tag=50)
       7. next_send_code_type       int32       (tag=56)
-      8. next_send_code_wait_time  Timestamp   (tag=66)
-      9. code_timeout              Timestamp?  (tag=74)
-     10. ex_info_address           repeated string (tag=82)
+      8. next_send_code_wait_time  Int64Value  (tag=66)
+      9. code_timeout              Int32Value  (tag=74)
+     10. ex_info_address           repeated ExInfoAddress (tag=82)
      11. available_send_code_types repeated int32  (tag=90)
     """
 
@@ -99,13 +99,13 @@ class StartPhoneAuthResponse:
         self.is_registered = bool(self._get_int(fields, 2, 0))
         self.activation_type = self._get_int(fields, 3, 0)
         self.is_imei_ok = bool(self._get_int(fields, 4, 0))
-        self.sent_code_type = self._get_int(fields, 5, 0)
-        self.code_expiration_date = self._get_bytes(fields, 6)
-        self.next_send_code_type = self._get_int(fields, 7, 0)
-        self.next_send_code_wait_time = self._get_bytes(fields, 8)
-        self.code_timeout = self._get_bytes(fields, 9)
-        self.ex_info_address = [v.decode("utf-8") for v in fields.get(10, [])]
-        self.available_send_code_types = [v for v in fields.get(11, [])]
+        self.sent_code_type = self._get_optional_int(fields, 5)
+        self.code_expiration_date = self._get_wrapped_int(fields, 6)
+        self.next_send_code_type = self._get_optional_int(fields, 7)
+        self.next_send_code_wait_time = self._get_wrapped_int(fields, 8)
+        self.code_timeout = self._get_wrapped_int(fields, 9)
+        self.ex_info_address_keys = self._get_ex_info_address_keys(fields, 10)
+        self.available_send_code_types = self._get_repeated_ints(fields, 11)
 
     @staticmethod
     def _get_string(fields: dict, num: int) -> str:
@@ -121,6 +121,40 @@ class StartPhoneAuthResponse:
     def _get_bytes(fields: dict, num: int) -> Optional[bytes]:
         vals = fields.get(num, [])
         return vals[0] if vals else None
+
+    @staticmethod
+    def _get_optional_int(fields: dict, num: int) -> Optional[int]:
+        vals = fields.get(num, [])
+        return vals[0] if vals else None
+
+    @staticmethod
+    def _get_repeated_ints(fields: dict, num: int) -> List[int]:
+        values: List[int] = []
+        for value in fields.get(num, []):
+            if isinstance(value, int):
+                values.append(value)
+                continue
+            pos = 0
+            while pos < len(value):
+                item, pos = decode_varint(value, pos)
+                values.append(item)
+        return values
+
+    @classmethod
+    def _get_wrapped_int(cls, fields: dict, num: int) -> Optional[Dict[str, int]]:
+        raw = cls._get_bytes(fields, num)
+        if raw is None:
+            return None
+        wrapper = ProtobufParser(raw).parse()
+        return {"value": cls._get_int(wrapper, 1, 0)}
+
+    @classmethod
+    def _get_ex_info_address_keys(cls, fields: dict, num: int) -> List[int]:
+        keys = []
+        for raw in fields.get(num, []):
+            ex_info = ProtobufParser(raw).parse()
+            keys.append(cls._get_int(ex_info, 1, 0))
+        return keys
 
 
 class ValidateCodeRequest:

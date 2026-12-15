@@ -559,7 +559,7 @@
 | `bale.tldr.v1.TLDR/GetLinkSummary` | url | missing | [Open](services/bale-tldr-v1-TLDR.md#getlinksummary) |
 | `bale.top_peer.v1.TopPeer/GetTopPeer` | empty | missing | [Open](services/bale-top_peer-v1-TopPeer.md#gettoppeer) |
 | `bale.top_peer.v1.TopPeer/RemovePeer` | peer | missing | [Open](services/bale-top_peer-v1-TopPeer.md#removepeer) |
-| `bale.turing.v1.AI/GetTranscript` | voice, outPeer, messageId | missing | [Open](services/bale-turing-v1-AI.md#gettranscript) |
+| `bale.turing.v1.AI/GetTranscript` | voice, outPeer, messageId | implemented | [Open](services/bale-turing-v1-AI.md#gettranscript) |
 | `bale.turing.v1.AI/SendEvent` | unresolved | missing | [Open](services/bale-turing-v1-AI.md#sendevent) |
 | `bale.users.v1.Users/AddCard` | bankCode | missing | [Open](services/bale-users-v1-Users.md#addcard) |
 | `bale.users.v1.Users/AddContact` | uid, accessHash | implemented | [Open](services/bale-users-v1-Users.md#addcontact) |

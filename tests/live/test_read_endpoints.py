@@ -1,4 +1,11 @@
+import json
+
 import pytest
+
+from bale_pv_connector.exceptions import BaleRpcError
+from bale_pv_connector.messaging_messages import DocumentMessage
+
+from .conftest import SESSION_PATH
 
 pytestmark = pytest.mark.live
 
@@ -62,3 +69,45 @@ async def test_file_endpoints(live_client, live_file_fixture, saved_messages_pee
     )
     assert isinstance(upload, bytes)
     assert upload
+
+
+async def test_transcription_validation_endpoint(live_client):
+    path = SESSION_PATH.with_name("transcript_fixture.json")
+    if not path.exists():
+        pytest.skip("No non-sensitive transcription validation fixture")
+    fixture = json.loads(path.read_text(encoding="utf-8"))
+    voice = DocumentMessage(
+        fixture["file_id"],
+        fixture["access_hash"],
+        fixture["file_size"],
+        fixture["name"],
+        fixture["mime_type"],
+    )
+    with pytest.raises(BaleRpcError) as caught:
+        await live_client.get_transcript(
+            voice, fixture["peer_id"], fixture["rid"], fixture["date"]
+        )
+    assert caught.value.code == fixture["expected_error_code"]
+
+
+async def test_transcription_success_with_duration_metadata(live_client):
+    path = SESSION_PATH.with_name("transcript_success_fixture.json")
+    if not path.exists():
+        pytest.skip("No non-sensitive transcription success fixture")
+    fixture = json.loads(path.read_text(encoding="utf-8"))
+    voice = DocumentMessage(
+        fixture["file_id"],
+        fixture["access_hash"],
+        fixture["file_size"],
+        fixture["name"],
+        fixture["mime_type"],
+        caption="",
+        duration=fixture["duration"],
+    )
+    result = await live_client.get_transcript(
+        voice, fixture["peer_id"], fixture["rid"], fixture["date"]
+    )
+    assert result["must_wait"] is False
+    document = result["download_source"]["document_message"]
+    assert document["mime_type"] == "text/plain"
+    assert document["file_size"] > 0

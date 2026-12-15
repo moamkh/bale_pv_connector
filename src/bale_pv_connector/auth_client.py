@@ -43,8 +43,7 @@ Endpoints
 - POST https://next-ws.bale.ai/bale.auth.v1.Auth/DisableTwoFactorAuthentication
 """
 
-import hashlib
-import logging
+import uuid
 from typing import Any, Dict, List, Optional
 
 import httpx
@@ -53,9 +52,6 @@ from .base_client import BaleBaseClient, RpcMethod
 from .exceptions import BaleAuthError, BaleNotImplementedError
 from .protobuf_wire import grpc_web_frame, parse_grpc_web_response
 from .auth_messages import StartPhoneAuthRequest, StartPhoneAuthResponse, ValidateCodeRequest, AuthResult
-
-logger = logging.getLogger("bale_pv_connector.auth")
-
 
 class BaleAuthClient(BaleBaseClient):
     """Client for Bale authentication service (bale.auth.v1.Auth)."""
@@ -71,30 +67,26 @@ class BaleAuthClient(BaleBaseClient):
         return RpcMethod(service_name=self.SERVICE, method_name=name)
 
     def _generate_device_hash(self, phone: str) -> bytes:
-        """Generate a device hash similar to the web client.
-
-        The web client uses (0,A.zC)(n) which hashes some device identifier.
-        We use a deterministic 32-byte SHA256 hash truncated to match expected size.
-        """
-        data = f"{phone}:{self.session_id}:desktop_client"
-        return hashlib.sha256(data.encode()).digest()
+        """Generate the 16-byte UUID device hash used by Bale Web."""
+        return uuid.uuid4().bytes
 
     async def start_phone_auth(
         self,
         phone_number: str,
         device_title: str = "Desktop Client",
-        send_code_type: int = 0,
+        send_code_type: int = 1,
         api_key: Optional[str] = None,
         app_id: Optional[int] = None,
         preferred_languages: Optional[List[str]] = None,
+        options: Optional[List[int]] = None,
     ) -> Dict[str, Any]:
         """
-        Step 1: Request SMS code for phone authentication.
+        Step 1: Request a login code for phone authentication.
 
         Args:
             phone_number: Phone number in international format (e.g. 9891...)
             device_title: Device name shown in auth sessions
-            send_code_type: Code delivery method (0 = SMS)
+            send_code_type: Numeric code delivery method requested from Bale
             api_key: Bale API key (uses default if not provided)
             app_id: Bale app ID (uses default if not provided)
             preferred_languages: List of preferred language codes
@@ -118,13 +110,13 @@ class BaleAuthClient(BaleBaseClient):
             device_title=device_title,
             send_code_type=send_code_type,
             preferred_languages=preferred_languages or [],
+            options=options,
         )
 
         payload = grpc_web_frame(req.serialize())
         url = f"{self.host}/{self.SERVICE}/StartPhoneAuth"
         headers = self._build_headers()
 
-        logger.debug("StartPhoneAuth -> %s", phone_number)
         response = await self._client.post(url, headers=headers, content=payload)
 
         msg, grpc_status, grpc_message = parse_grpc_web_response(response.content)
@@ -151,7 +143,6 @@ class BaleAuthClient(BaleBaseClient):
             "next_send_code_type": resp.next_send_code_type,
             "next_send_code_wait_time": resp.next_send_code_wait_time,
             "code_timeout": resp.code_timeout,
-            "ex_info_address": resp.ex_info_address,
             "available_send_code_types": resp.available_send_code_types,
         }
 
@@ -163,7 +154,7 @@ class BaleAuthClient(BaleBaseClient):
         future_auth_tokens: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         """
-        Step 2: Validate SMS code received on the phone.
+        Step 2: Validate the login code received through the provider-selected method.
 
         Args:
             transaction_hash: Hash from start_phone_auth response
@@ -185,7 +176,6 @@ class BaleAuthClient(BaleBaseClient):
         url = f"{self.host}/{self.SERVICE}/ValidateCode"
         headers = self._build_headers()
 
-        logger.debug("ValidateCode -> transaction=%s", transaction_hash)
         response = await self._client.post(url, headers=headers, content=payload)
 
         msg, grpc_status, grpc_message = parse_grpc_web_response(response.content)

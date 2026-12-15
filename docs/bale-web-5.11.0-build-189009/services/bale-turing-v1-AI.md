@@ -2,14 +2,14 @@
 
 Bale Web 5.11.0 build 189009 — 2 RPCs.
 
-Statuses refer to `bale_pv_connector` 0.3.0. **Implemented** means a typed request path was found statically. Every RPC is also available through raw `call_rpc` transport; neither claim proves live conformance.
+Statuses refer to `bale_pv_connector` 0.4.0. **Implemented** means a typed request path was found statically. Every RPC is also available through raw `call_rpc` transport; neither claim proves live conformance.
 
 ## GetTranscript
 
 - **RPC:** `bale.turing.v1.AI/GetTranscript`
 - **Purpose:** Get Transcript through bale.turing.v1.AI. Provides Bale AI conversations and AI operations.
-- **Client status:** **missing**
-- **Client assessment:** No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload).
+- **Client status:** **implemented**
+- **Client assessment:** Typed DocumentMessage/ExPeer/MessageId request and immediate mustWait/downloadSource response parser implemented. Async transcriptReady updates remain separate.
 - **Transport:** protobuf unary RPC over authenticated WebSocket; unary HTTP POST may also be supported
 - **WebSocket:** `wss://next-ws.bale.ai/ws/`
 - **HTTP path template:** `POST /bale.turing.v1.AI/GetTranscript` (not individually verified except where noted)

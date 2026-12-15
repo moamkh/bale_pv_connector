@@ -1,10 +1,10 @@
 {
-  "client_version": "0.3.0",
+  "client_version": "0.4.0",
   "target": "Bale Web 5.11.0 build 189009",
   "method": "Static source comparison; unit tests are not live protocol conformance tests.",
   "summary": {
-    "implemented": 27,
-    "missing": 592
+    "implemented": 28,
+    "missing": 591
   },
   "total_reference_rpcs": 619,
   "endpoints": [
@@ -3340,9 +3340,9 @@
     },
     {
       "rpc": "bale.turing.v1.AI/GetTranscript",
-      "status": "missing",
-      "location": null,
-      "assessment": "No endpoint-specific typed builder. Raw transport is available through BaleClient.call_rpc(service, method, serialized_payload)."
+      "status": "implemented",
+      "location": "ai_client.py:35",
+      "assessment": "Typed DocumentMessage/ExPeer/MessageId request and immediate mustWait/downloadSource response parser implemented. Async transcriptReady updates remain separate."
     },
     {
       "rpc": "bale.turing.v1.AI/SendEvent",
@@ -3724,6 +3724,6 @@
     }
   ],
   "raw_transport_rpcs": 619,
-  "typed_rpcs": 27,
-  "unit_tests": "73 passed"
+  "typed_rpcs": 28,
+  "unit_tests": "88 passed"
 }

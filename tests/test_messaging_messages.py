@@ -2,13 +2,27 @@
 
 import pytest
 
+from bale_pv_connector.dialog_parser import parse_message_content
 from bale_pv_connector.messaging_messages import (
     Peer,
     SendMessageRequest,
     TextMessage,
     UpdateMessageRequest,
+    native_card,
 )
 from bale_pv_connector.protobuf_wire import ProtobufParser
+
+
+@pytest.mark.parametrize(("kind", "data", "expected"), [
+    ("contact", {"name": "Lab", "phones": ["+12025550123"]}, "Contact: Lab\nPhones: +12025550123"),
+    ("location", {"latitude": 35.1, "longitude": 51.2},
+     "Location: https://www.google.com/maps/search/?api=1&query=35.1%2C51.2"),
+])
+def test_native_card_history_round_trip(kind, data, expected):
+    request = SendMessageRequest(peer_id=12345, app_card=native_card(kind, data))
+    content = ProtobufParser(request.serialize()).parse()[3][0]
+    assert set(ProtobufParser(content).parse()) == {7}
+    assert parse_message_content(content) == {"type": kind, "text": expected}
 
 
 def test_text_message_serialization() -> None:

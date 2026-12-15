@@ -29,8 +29,9 @@ Quick start::
     asyncio.run(main())
 """
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
+from .ai_client import BaleAIClient
 from .auth_client import BaleAuthClient
 from .client import AuthResult, BaleClient
 from .exceptions import (
@@ -49,6 +50,7 @@ from .users_client import BaleUsersClient
 
 __all__ = [
     "AuthResult",
+    "BaleAIClient",
     "BaleAuthClient",
     "BaleAuthError",
     "BaleClient",

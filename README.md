@@ -22,6 +22,7 @@ clients.
 - Send, edit, delete and read messages
 - Presence, typing indicators and online subscriptions
 - File URL/upload negotiation and message reactions
+- OGG/voice transcription requests and immediate response parsing
 - Real-time updates stream (new messages, read receipts, typing, etc.)
 - Raw WebSocket RPC access for endpoints without typed builders
 - Hand-rolled protobuf wire encoder/decoder (no `.proto` files required)
@@ -107,6 +108,7 @@ bale_pv_connector/
 │   ├── presence_client.py   # Presence and typing RPCs
 │   ├── files_client.py      # File URL and upload negotiation RPCs
 │   ├── reactions_client.py  # Message reaction RPCs
+│   ├── ai_client.py         # OGG/voice transcription RPCs
 │   ├── service_client.py    # Shared async service-client base
 │   ├── ws_client.py         # WebSocket transport + framing
 │   ├── protobuf_wire.py     # Minimal protobuf encoder/decoder

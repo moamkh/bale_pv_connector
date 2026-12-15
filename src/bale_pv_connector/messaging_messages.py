@@ -49,6 +49,7 @@ File Service (ai.bale.server.Files):
     Field 1 (message): fileUrl { Field 1: fileId, Field 2: url, Field 3: duplicate, Field 4: chunkSize, Field 5: blockSize }
 """
 
+import json
 import random
 import time
 from typing import Dict, List, Optional, Union
@@ -141,6 +142,14 @@ class TextMessage:
         # ProtobufMessage.add_bytes skips empty values, so append directly.
         msg._fields.append((2, 2, b""))
         return msg.serialize()
+
+
+def native_card(kind: str, data: dict) -> bytes:
+    """Encode the same field-7 app payload used by Bale's share menu."""
+    if kind not in ("contact", "location"):
+        raise ValueError("Unsupported Bale card")
+    payload = json.dumps({"dataType": kind, "data": {kind: data}}, allow_nan=False)
+    return ProtobufMessage().add_string(1, payload).serialize()
 
 
 class MessageContent:
@@ -243,7 +252,7 @@ class AudioExt:
 
     def serialize(self) -> bytes:
         msg = ProtobufMessage()
-        msg.add_message(1, AudioMeta(self.duration, self.title, self.performer))
+        msg.add_message(3, AudioMeta(self.duration, self.title, self.performer))
         return msg.serialize()
 
 
@@ -270,7 +279,8 @@ class DocumentMessage:
         mime_type: str,
         caption: Optional[str] = None,
         thumb: Optional[FastThumb] = None,
-        ext: Optional[Union[ImageExt, AudioExt]] = None,
+        ext: Optional[Union[ImageExt, AudioExt, bytes]] = None,
+        duration: Optional[int] = None,
     ):
         self.file_id = file_id
         self.access_hash = access_hash
@@ -279,7 +289,7 @@ class DocumentMessage:
         self.mime_type = mime_type
         self.caption = caption
         self.thumb = thumb
-        self.ext = ext
+        self.ext = ext if ext is not None else (AudioExt(duration) if duration is not None else None)
 
     def serialize(self) -> bytes:
         msg = ProtobufMessage()
@@ -291,7 +301,10 @@ class DocumentMessage:
         if self.thumb is not None:
             msg.add_message(6, self.thumb)
         if self.ext is not None:
-            msg.add_message(7, self.ext)
+            if isinstance(self.ext, bytes):
+                msg.add_bytes(7, self.ext)
+            else:
+                msg.add_message(7, self.ext)
         if self.caption is not None:
             msg.add_message(8, TextMessage(self.caption))
         return msg.serialize()
@@ -378,7 +391,9 @@ class SendMessageRequest:
         random_id: Optional[int] = None,
         reply_to_message_id: Optional[int] = None,
         access_hash: Optional[int] = None,
+        app_card: Optional[bytes] = None,
     ):
+        self.app_card = app_card
         self.peer_id = peer_id
         self.peer_type = peer_type
         self.text = text
@@ -397,7 +412,12 @@ class SendMessageRequest:
         msg = ProtobufMessage()
         msg.add_message(1, peer)
         msg.add_int64(2, self.random_id)
-        msg.add_message(3, MessageContent(text=self.text, document=self.document))
+        if self.app_card is not None:
+            if self.text or self.document:
+                raise ValueError("A native card must be sent on its own")
+            msg.add_message(3, ProtobufMessage().add_bytes(7, self.app_card))
+        else:
+            msg.add_message(3, MessageContent(text=self.text, document=self.document))
         if self.reply_to_message_id is not None:
             # Web Bale's SendMessage field 5 is quotedMessageReference:
             # {1: conversation peer, 2: quoted message RID}. Field 4 is the
